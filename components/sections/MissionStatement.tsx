@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/reveal";
+import { T } from "@/components/ui/T";
 
 /** Quiet manifesto that bridges the hero and the main content. */
 export function MissionStatement() {
@@ -15,10 +16,17 @@ export function MissionStatement() {
           id="mission-heading"
           className="text-3xl font-light leading-tight tracking-tight text-stone-900 dark:text-stone-50 md:text-5xl"
         >
-          Warisan budaya adalah hak semua orang. Kami membangun ruang digital
-          yang merayakan keberagaman dunia, dirancang dengan standar
-          aksesibilitas tertinggi agar dapat dinikmati oleh siapa pun, tanpa
-          batasan.
+          <T
+            en={
+              <>
+                Cultural heritage belongs to everyone. We are building a digital
+                space that celebrates the world&apos;s diversity, designed with
+                the highest accessibility standards so it can be enjoyed by
+                anyone, without barriers.
+              </>
+            }
+            id="Warisan budaya adalah hak semua orang. Kami membangun ruang digital yang merayakan keberagaman dunia, dirancang dengan standar aksesibilitas tertinggi agar dapat dinikmati oleh siapa pun, tanpa batasan."
+          />
         </h2>
       </Reveal>
     </section>

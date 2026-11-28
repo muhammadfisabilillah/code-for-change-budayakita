@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Globe2 } from "lucide-react";
+import { T } from "@/components/ui/T";
 import type { CountryWithCount } from "@/lib/types";
 
 interface CountryGridProps {
@@ -9,6 +10,18 @@ interface CountryGridProps {
   title?: string;
   description?: string;
 }
+
+const INDONESIAN_TITLES: Record<string, string> = {
+  "Explore by country": "Jelajahi negara",
+  "All countries": "Semua negara",
+};
+
+const INDONESIAN_DESCRIPTIONS: Record<string, string> = {
+  "Start with a place, then discover the traditions that make it unique.":
+    "Mulai dari sebuah tempat, lalu temukan tradisi yang menjadikannya unik.",
+  "Select a flag to explore the traditions documented from that country.":
+    "Pilih bendera untuk menjelajahi tradisi yang didokumentasikan dari negara tersebut.",
+};
 
 /** Responsive grid of countries, each linking to its detail page. */
 export function CountryGrid({
@@ -24,10 +37,10 @@ export function CountryGrid({
           id={`${id}-heading`}
           className="text-2xl font-bold tracking-tight sm:text-3xl"
         >
-          {title}
+          <T en={title} id={INDONESIAN_TITLES[title] ?? title} />
         </h2>
         <p className="max-w-2xl text-sm text-muted-foreground text-pretty">
-          {description}
+          <T en={description} id={INDONESIAN_DESCRIPTIONS[description] ?? description} />
         </p>
       </div>
 
@@ -76,13 +89,16 @@ export function CountryGrid({
                     </p>
                     <div className="mt-4 flex items-center justify-between gap-2 border-t border-border pt-4">
                       <span className="text-sm text-muted-foreground">
-                        {count} {count === 1 ? "tradition" : "traditions"}
+                        <T
+                          en={`${count} ${count === 1 ? "tradition" : "traditions"}`}
+                          id={`${count} ${count === 1 ? "tradisi" : "tradisi"}`}
+                        />
                       </span>
                       <Link
                         href={href}
                         className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       >
-                        Explore
+                        <T en="Explore" id="Jelajahi" />
                         <ArrowRight className="size-4" aria-hidden="true" />
                       </Link>
                     </div>
@@ -97,7 +113,10 @@ export function CountryGrid({
           role="status"
           className="mt-8 rounded-lg border border-dashed border-border p-10 text-center text-muted-foreground"
         >
-          No countries available yet.
+          <T
+            en="No countries available yet."
+            id="Belum ada negara yang tersedia."
+          />
         </p>
       )}
     </section>

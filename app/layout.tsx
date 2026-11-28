@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AccessibilityProvider } from "@/contexts/AccessibilityContext";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import { MotionProvider } from "@/components/motion-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
@@ -53,6 +54,7 @@ export default async function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col">
         <AccessibilityProvider>
+          <LanguageProvider>
           <MotionProvider>
             <a href="#main-content" className="skip-link">
               Skip to main content
@@ -63,6 +65,7 @@ export default async function RootLayout({
             </main>
             <Footer />
           </MotionProvider>
+          </LanguageProvider>
         </AccessibilityProvider>
       </body>
     </html>

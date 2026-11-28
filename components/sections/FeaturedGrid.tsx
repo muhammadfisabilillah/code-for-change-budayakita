@@ -1,4 +1,5 @@
 import { CultureCard } from "@/components/ui/CultureCard";
+import { T } from "@/components/ui/T";
 import { Reveal } from "@/components/reveal";
 
 interface FeaturedCulture {
@@ -48,7 +49,7 @@ export function FeaturedGrid() {
         id="featured-heading"
         className="mx-auto mb-12 max-w-7xl px-6 text-xs font-medium uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400 md:px-12"
       >
-        Explore heritage
+        <T en="Explore heritage" id="Jelajahi warisan" />
       </h2>
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 pb-32 md:grid-cols-2 md:gap-12 md:px-12 lg:grid-cols-3">

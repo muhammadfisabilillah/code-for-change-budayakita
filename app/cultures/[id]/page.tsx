@@ -5,6 +5,7 @@ import { ChevronRight, Globe2 } from "lucide-react";
 import { MediaViewer } from "@/components/media-viewer";
 import { CultureTypeBadge } from "@/components/culture-type";
 import { getCultureById, getCultures } from "@/lib/data";
+import { T } from "@/components/ui/T";
 
 interface PageProps {
   params: { id: string };
@@ -41,7 +42,7 @@ export default async function CultureDetailPage({ params }: PageProps) {
               href="/"
               className="rounded underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              Home
+              <T en="Home" id="Beranda" />
             </Link>
           </li>
           <li aria-hidden="true">
@@ -52,7 +53,7 @@ export default async function CultureDetailPage({ params }: PageProps) {
               href="/cultures"
               className="rounded underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              Cultures
+              <T en="Cultures" id="Budaya" />
             </Link>
           </li>
           <li aria-hidden="true">
@@ -97,24 +98,39 @@ export default async function CultureDetailPage({ params }: PageProps) {
             className="rounded-lg border border-border bg-card p-5"
           >
             <h2 id="about-country" className="text-lg font-semibold">
-              About {culture.country?.name ?? "this culture"}
+              <T
+                en={`About ${culture.country?.name ?? "this culture"}`}
+                id={`Tentang ${culture.country?.name ?? "budaya ini"}`}
+              />
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              {culture.country
-                ? "Discover more traditions from this country and beyond."
-                : "This tradition is part of the BudayaKita Global collection."}
+              {culture.country ? (
+                <T
+                  en="Discover more traditions from this country and beyond."
+                  id="Temukan lebih banyak tradisi dari negara ini dan lainnya."
+                />
+              ) : (
+                <T
+                  en="This tradition is part of the BudayaKita Global collection."
+                  id="Tradisi ini merupakan bagian dari koleksi BudayaKita Global."
+                />
+              )}
             </p>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <div>
-                <dt className="text-muted-foreground">Type</dt>
+                <dt className="text-muted-foreground">
+                  <T en="Type" id="Tipe" />
+                </dt>
                 <dd className="font-medium">{culture.type}</dd>
               </div>
               <div>
-                <dt className="text-muted-foreground">High contrast</dt>
+                <dt className="text-muted-foreground">
+                  <T en="High contrast" id="Kontras tinggi" />
+                </dt>
                 <dd className="font-medium">
                   {culture.accessibility?.is_high_contrast_safe
-                    ? "Safe"
-                    : "Standard"}
+                    ? <T en="Safe" id="Aman" />
+                    : <T en="Standard" id="Standar" />}
                 </dd>
               </div>
             </dl>
@@ -126,7 +142,7 @@ export default async function CultureDetailPage({ params }: PageProps) {
               className="mt-6 rounded-lg border border-border bg-card p-5"
             >
               <h2 id="related" className="text-lg font-semibold">
-                Related traditions
+                <T en="Related traditions" id="Tradisi terkait" />
               </h2>
               <ul className="mt-3 flex flex-col gap-2">
                 {related.map((item) => (

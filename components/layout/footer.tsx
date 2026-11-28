@@ -1,49 +1,62 @@
 import Link from "next/link";
-import { Globe2, Heart } from "lucide-react";
+import { LanguageToggle } from "@/components/ui/LanguageToggle";
+import { T } from "@/components/ui/T";
+
+const LINKS = [
+  { href: "/", en: "Home", id: "Beranda" },
+  { href: "/countries", en: "Countries", id: "Negara" },
+  { href: "/cultures", en: "Cultures", id: "Budaya" },
+  { href: "/about", en: "About", id: "Tentang" },
+] as const;
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-border bg-muted/40">
-      <div className="container flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Globe2 className="size-5" aria-hidden="true" />
-          </span>
+    <footer className="border-t border-border bg-background">
+      <div className="container py-16 md:py-20">
+        <div className="grid gap-12 md:grid-cols-[1fr_auto] md:items-start">
           <div>
-            <p className="font-semibold">BudayaKita Global</p>
-            <p className="text-sm text-muted-foreground">
-              Documenting world cultures, accessibly.
+            <p className="text-lg font-light tracking-tight text-foreground">
+              BudayaKita <span className="text-muted-foreground">Global</span>
             </p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              <T
+                en="An atlas of living traditions, designed for everyone, without barriers."
+                id="Atlas tradisi hidup yang dirancang untuk semua orang, tanpa batasan."
+              />
+            </p>
+          </div>
+
+          <div>
+            <p className="editorial-label mb-4">
+              <T en="Navigate" id="Navigasi" />
+            </p>
+            <ul className="flex flex-col gap-3 text-sm">
+              {LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="rounded-sm text-muted-foreground underline-offset-4 transition-colors duration-500 ease-out hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    <T en={link.en} id={link.id} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <nav aria-label="Footer" className="flex flex-wrap gap-4 text-sm">
-          <Link
-            href="/"
-            className="rounded text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            Home
-          </Link>
-          <Link
-            href="/cultures"
-            className="rounded text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            Cultures
-          </Link>
-          <Link
-            href="/about"
-            className="rounded text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            Accessibility
-          </Link>
-        </nav>
-      </div>
-
-      <div className="border-t border-border">
-        <div className="container flex items-center justify-center gap-1.5 py-4 text-xs text-muted-foreground">
-          <span>Built with</span>
-          <Heart className="size-3.5 text-primary" aria-hidden="true" />
-          <span>for everyone. WCAG 2.1 AA.</span>
+        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-muted-foreground">
+            © 2026 BudayaKita Global · WCAG 2.1 AA
+          </p>
+          <div className="flex items-center gap-3">
+            <T
+              en="Language"
+              id="Bahasa"
+              className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground"
+            />
+            <LanguageToggle />
+          </div>
         </div>
       </div>
     </footer>

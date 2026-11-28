@@ -233,11 +233,11 @@ export function NavbarSearch({ cultures, countries }: NavbarSearchProps) {
       <button
         type="button"
         onClick={openSearch}
-        className="hidden h-10 w-52 items-center gap-2 rounded-sm border border-border bg-background px-3 text-xs font-medium uppercase tracking-widest text-muted-foreground transition-all duration-500 ease-out hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:flex"
+        className="hidden h-10 items-center gap-2 rounded-sm border border-border bg-background px-3 text-xs font-medium text-muted-foreground transition-all duration-500 ease-out hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:inline-flex"
       >
         <Search className="size-4" aria-hidden="true" />
-        <span className="flex-1 text-left">Search cultures…</span>
-        <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-sans text-[10px] font-semibold">
+        <span className="flex-1 text-left">Search cultures or countries…</span>
+        <kbd className="rounded-full border border-border bg-muted px-2 py-0.5 font-sans text-[10px] font-semibold text-muted-foreground">
           ⌘K
         </kbd>
       </button>

@@ -5,16 +5,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Contrast, Menu, Moon, Sun, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { T } from "@/components/ui/T";
 import { NavbarSearch } from "@/components/layout/navbar-search";
 import { useAccessibility } from "@/contexts/AccessibilityContext";
+import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { cn } from "@/lib/utils";
 import type { Country, CultureWithMeta } from "@/lib/types";
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/countries", label: "Countries" },
-  { href: "/cultures", label: "Cultures" },
-  { href: "/about", label: "About" },
+  { href: "/", label: "Home", labelId: "Beranda" },
+  { href: "/countries", label: "Countries", labelId: "Negara" },
+  { href: "/cultures", label: "Cultures", labelId: "Budaya" },
+  { href: "/about", label: "About", labelId: "Tentang" },
 ] as const;
 
 interface NavbarProps {
@@ -41,45 +43,58 @@ export function Navbar({ cultures, countries }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
+      <div className="border-b border-border/70">
+        <div className="container flex h-8 items-center">
+          <p className="hidden text-[10px] font-medium uppercase tracking-widest text-muted-foreground sm:block">
+            <T en="An atlas of living traditions" id="Atlas tradisi yang hidup" />
+          </p>
+        </div>
+      </div>
+
       <nav
         aria-label="Primary"
         className="container flex h-16 items-center justify-between gap-4"
       >
-        <Link
-          href="/"
-          className="flex items-baseline gap-2 rounded-sm font-normal tracking-tight text-foreground transition-colors duration-500 ease-out hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-        >
-          <span className="text-lg">BudayaKita</span>
-          <span className="hidden text-[10px] font-medium uppercase tracking-widest text-muted-foreground sm:inline">
-            Global
-          </span>
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/"
+            className="flex items-baseline gap-2 rounded-sm font-normal tracking-tight text-foreground transition-colors duration-500 ease-out hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <span className="text-lg font-light tracking-tight">BudayaKita</span>
+            <span className="hidden text-[10px] font-medium uppercase tracking-widest text-muted-foreground sm:inline">
+              Global
+            </span>
+          </Link>
+        </div>
+
+        <ul className="hidden items-center gap-8 md:flex">
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={cn(
+                  "inline-flex h-10 items-center text-xs font-medium uppercase tracking-widest transition-colors duration-500 ease-out",
+                  "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  isActive(link.href)
+                    ? "text-foreground underline decoration-1 underline-offset-8"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <T en={link.label} id={link.labelId} />
+              </Link>
+            </li>
+          ))}
+          <li>
+            <LanguageToggle />
+          </li>
+        </ul>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <ul className="hidden items-center gap-8 md:flex">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                  className={cn(
-                    "inline-flex h-10 items-center text-xs font-medium uppercase tracking-widest transition-colors duration-500 ease-out",
-                    "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                    isActive(link.href)
-                      ? "text-foreground underline decoration-1 underline-offset-8"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
           <NavbarSearch cultures={cultures} countries={countries} />
 
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon"
             onClick={toggleDarkMode}
             aria-pressed={darkMode}
@@ -87,7 +102,7 @@ export function Navbar({ cultures, countries }: NavbarProps) {
               darkMode ? "Disable dark mode" : "Enable dark mode"
             }
             title={darkMode ? "Disable dark mode" : "Enable dark mode"}
-            className="rounded-sm transition-all duration-500 ease-out"
+            className="rounded-sm text-muted-foreground transition-all duration-500 ease-out hover:text-foreground"
           >
             {darkMode ? (
               <Sun aria-hidden="true" />
@@ -97,7 +112,7 @@ export function Navbar({ cultures, countries }: NavbarProps) {
           </Button>
 
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon"
             onClick={toggleHighContrast}
             aria-pressed={highContrast}
@@ -111,7 +126,7 @@ export function Navbar({ cultures, countries }: NavbarProps) {
                 ? "Disable high contrast mode"
                 : "Enable high contrast mode"
             }
-            className="rounded-sm transition-all duration-500 ease-out"
+            className="rounded-sm text-muted-foreground transition-all duration-500 ease-out hover:text-foreground"
           >
             <Contrast aria-hidden="true" />
           </Button>
@@ -150,10 +165,13 @@ export function Navbar({ cultures, countries }: NavbarProps) {
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  {link.label}
+                  <T en={link.label} id={link.labelId} />
                 </Link>
               </li>
             ))}
+            <li>
+              <LanguageToggle />
+            </li>
           </ul>
         </div>
       )}

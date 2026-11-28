@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { T } from "@/components/ui/T";
 import { Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 
@@ -83,7 +84,7 @@ export function HeroSection({
               isDark ? "text-white/80" : "text-stone-600",
             )}
           >
-            {label}
+            <T en={label} id="Jelajahi warisan dunia" />
           </p>
 
           <h1
@@ -92,7 +93,14 @@ export function HeroSection({
               isDark ? "text-white" : "text-stone-900",
             )}
           >
-            {heading}
+            <T
+              en={heading}
+              id={
+                <>
+                  Temukan budaya dunia, <span className="opacity-75">untuk semua orang.</span>
+                </>
+              }
+            />
           </h1>
 
           <p
@@ -101,7 +109,10 @@ export function HeroSection({
               isDark ? "text-white/90" : "text-stone-700",
             )}
           >
-            {subheading}
+            <T
+              en={subheading}
+              id="Jelajahi makanan, tari, seni, dan bahasa dari seluruh dunia — dengan teks alternatif, transkrip, narasi audio, dan kontras tinggi sejak awal."
+            />
           </p>
 
           <Button
@@ -115,7 +126,7 @@ export function HeroSection({
             )}
           >
             <Link href={ctaHref}>
-              {ctaLabel}
+              <T en={ctaLabel} id="Mulai jelajahi" />
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </Button>
@@ -141,7 +152,7 @@ export function HeroSection({
             : "text-stone-700 hover:text-stone-900",
         )}
       >
-        Scroll to explore
+        <T en="Scroll to explore" id="Gulir untuk menjelajah" />
         <ArrowDown className="scroll-indicator size-4" aria-hidden="true" />
       </a>
     </section>

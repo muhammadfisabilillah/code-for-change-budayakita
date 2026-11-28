@@ -14,6 +14,8 @@ import {
   Volume2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { T } from "@/components/ui/T";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
 import type { CultureWithMeta } from "@/lib/types";
 
@@ -26,6 +28,9 @@ export function MediaViewer({ culture }: { culture: CultureWithMeta }) {
   // written description so a transcript is always available.
   const transcript =
     culture.accessibility?.transcript?.trim() || culture.detail_desc;
+
+  const { language } = useLanguage();
+  const t = (en: string, id: string) => (language === "id" ? id : en);
 
   const [showTranscript, setShowTranscript] = React.useState(false);
   const panelId = `accessibility-panel-${culture.id}`;
@@ -63,10 +68,10 @@ export function MediaViewer({ culture }: { culture: CultureWithMeta }) {
   };
 
   const audioStatus = culture.audio_narration_url
-    ? "Audio narration"
+    ? t("Audio narration", "Narasi audio")
     : canSpeak
-      ? "Speech narration"
-      : "Text only";
+      ? t("Speech narration", "Narasi suara")
+      : t("Text only", "Hanya teks");
 
   return (
     <div className="flex flex-col gap-6">
@@ -106,10 +111,10 @@ export function MediaViewer({ culture }: { culture: CultureWithMeta }) {
           <div>
             <h2 id={panelId} className="flex items-center gap-2 text-base font-semibold">
               <Accessibility className="size-5 text-primary" aria-hidden="true" />
-              Accessibility panel
+              <T en="Accessibility panel" id="Panel aksesibilitas" />
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Choose how you want to experience this tradition.
+              <T en="Choose how you want to experience this tradition." id="Pilih cara Anda ingin merasakan tradisi ini." />
             </p>
           </div>
           <span className="rounded-full border border-border bg-card px-2.5 py-1 text-xs font-semibold">
@@ -121,8 +126,11 @@ export function MediaViewer({ culture }: { culture: CultureWithMeta }) {
           <li className="flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-xs">
             <CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden="true" />
             <span>
-              <span className="font-semibold">Alt text</span>
-              <span className="text-muted-foreground"> · included</span>
+              <span className="font-semibold">
+                <T en="Alt text" id="Teks alternatif" />
+              </span>
+              <span className="text-muted-foreground"> · </span>
+              <T en="Included" id="Tersedia" />
             </span>
           </li>
           <li className="flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-xs">
@@ -139,8 +147,11 @@ export function MediaViewer({ culture }: { culture: CultureWithMeta }) {
           <li className="flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-xs">
             <CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden="true" />
             <span>
-              <span className="font-semibold">Transcript</span>
-              <span className="text-muted-foreground"> · included</span>
+              <span className="font-semibold">
+                <T en="Transcript" id="Transkrip" />
+              </span>
+              <span className="text-muted-foreground"> · </span>
+              <T en="Included" id="Tersedia" />
             </span>
           </li>
         </ul>
@@ -156,7 +167,7 @@ export function MediaViewer({ culture }: { culture: CultureWithMeta }) {
               className="mb-3 flex items-center gap-2 text-sm font-semibold"
             >
               <Volume2 className="size-4 text-primary" aria-hidden="true" />
-              Audio &amp; transcript
+              <T en="Audio & transcript" id="Audio & transkripsi" />
             </h3>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -164,11 +175,16 @@ export function MediaViewer({ culture }: { culture: CultureWithMeta }) {
                 <audio
                   controls
                   className="w-full sm:max-w-sm"
-                  aria-label={`Audio narration for ${culture.name}`}
+                  aria-label={
+                    language === "id"
+                      ? `Narasi audio untuk ${culture.name}`
+                      : `Audio narration for ${culture.name}`
+                  }
                 >
                   <source src={culture.audio_narration_url} />
-                  Your browser does not support the audio element. The full
-                  transcript is available below.
+                  {language === "id"
+                    ? "Browser Anda tidak mendukung elemen audio. Transkrip lengkap tersedia di bawah."
+                    : "Your browser does not support the audio element. The full transcript is available below."}
                 </audio>
               ) : (
                 <Button
@@ -179,11 +195,13 @@ export function MediaViewer({ culture }: { culture: CultureWithMeta }) {
                 >
                   {speaking ? (
                     <>
-                      <Pause aria-hidden="true" /> Stop narration
+                      <Pause aria-hidden="true" />{" "}
+                      <T en="Stop narration" id="Berhenti narasi" />
                     </>
                   ) : (
                     <>
-                      <Play aria-hidden="true" /> Listen to narration
+                      <Play aria-hidden="true" />{" "}
+                      <T en="Listen to narration" id="Dengar narasi" />
                     </>
                   )}
                 </Button>
@@ -196,7 +214,11 @@ export function MediaViewer({ culture }: { culture: CultureWithMeta }) {
                 aria-controls={transcriptId}
               >
                 <Captions aria-hidden="true" />
-                {showTranscript ? "Hide transcript" : "Show transcript"}
+                {showTranscript ? (
+                  <T en="Hide transcript" id="Sembunyikan transkrip" />
+                ) : (
+                  <T en="Show transcript" id="Tampilkan transkrip" />
+                )}
               </Button>
             </div>
 
@@ -206,7 +228,7 @@ export function MediaViewer({ culture }: { culture: CultureWithMeta }) {
                 className="mt-4 rounded-md border border-border bg-muted/50 p-4"
               >
                 <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Transcript
+                  <T en="Transcript" id="Transkrip" />
                 </h4>
                 <p className="whitespace-pre-line text-sm leading-relaxed">
                   {transcript}
@@ -225,22 +247,27 @@ export function MediaViewer({ culture }: { culture: CultureWithMeta }) {
               className="mb-3 flex items-center gap-2 text-sm font-semibold"
             >
               <Hand className="size-4 text-primary" aria-hidden="true" />
-              Sign language
+              <T en="Sign language" id="Bahasa isyarat" />
             </h3>
             {culture.sign_language_gif_url ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={culture.sign_language_gif_url}
-                alt={`Sign language interpretation of ${culture.name}. ${alt}`}
+                alt={
+                  language === "id"
+                    ? `Bahasa isyarat untuk ${culture.name}. ${alt}`
+                    : `Sign language interpretation of ${culture.name}. ${alt}`
+                }
                 className={cn(
                   "w-full rounded-md border border-border object-contain",
                 )}
               />
             ) : (
               <p className="rounded-md border border-dashed border-border p-4 text-sm text-muted-foreground">
-                A sign language interpretation is not available for this entry
-                yet. The full transcript above provides an equivalent text
-                alternative.
+                <T
+                  en="A sign language interpretation is not available for this entry yet. The full transcript above provides an equivalent text alternative."
+                  id="Terjemahan bahasa isyarat belum tersedia untuk entri ini. Transkrip lengkap di atas menyediakan alternatif teks yang setara."
+                />
               </p>
             )}
           </section>

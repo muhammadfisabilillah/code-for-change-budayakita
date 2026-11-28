@@ -156,8 +156,8 @@
 
 @layer components {
   .editorial-hero {
-    min-height: calc(100vh - 4rem);
-    min-height: calc(100svh - 4rem);
+    min-height: calc(100vh - 6rem);
+    min-height: calc(100svh - 6rem);
   }
 
   .editorial-label {

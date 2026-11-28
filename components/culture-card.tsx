@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ImageOff } from "lucide-react";
+import { T } from "@/components/ui/T";
 import {
   Card,
   CardContent,
@@ -63,7 +64,7 @@ export function CultureCard({ culture }: { culture: CultureWithMeta }) {
                 className="h-4 w-6 rounded-sm object-cover ring-1 ring-border"
               />
             ) : null}
-            <span>{culture.country?.name ?? "Unknown"}</span>
+            <span>{culture.country?.name ?? <T en="Unknown" id="Tidak dikenal" />}</span>
           </div>
           <h3 className="text-lg font-semibold leading-tight tracking-tight">
             <Link
@@ -86,7 +87,7 @@ export function CultureCard({ culture }: { culture: CultureWithMeta }) {
             href={`/culture/${cultureSlug(culture.name)}`}
             className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            Explore
+            <T en="Explore" id="Jelajahi" />
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </CardFooter>

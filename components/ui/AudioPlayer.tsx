@@ -3,6 +3,8 @@
 import * as React from "react";
 import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { T } from "@/components/ui/T";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface AudioPlayerProps {
   /** Text that will be read aloud. */
@@ -23,10 +25,13 @@ export function AudioPlayer({
 }: AudioPlayerProps) {
   const [isPlaying, setIsPlaying] = React.useState(false);
   const [isPaused, setIsPaused] = React.useState(false);
+  const { language } = useLanguage();
   // Optimistic default keeps the button in SSR output; the effect corrects it
   // after mount for browsers without speechSynthesis.
   const [isSupported, setIsSupported] = React.useState(true);
   const utteranceRef = React.useRef<SpeechSynthesisUtterance | null>(null);
+
+  const t = (en: string, id: string) => (language === "id" ? id : en);
 
   React.useEffect(() => {
     setIsSupported(
@@ -85,8 +90,10 @@ export function AudioPlayer({
   if (!isSupported) {
     return (
       <p className="rounded-sm border border-stone-200 bg-stone-50 p-4 text-sm leading-relaxed text-stone-600 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-400">
-        Text-to-speech is not supported in this browser. Please read the
-        transcript below.
+        {t(
+          "Text-to-speech is not supported in this browser. Please read the transcript below.",
+          "Sistem teks-ke-ucap tidak didukung di browser ini. Silakan baca transkrip di bawah.",
+        )}
       </p>
     );
   }
@@ -96,7 +103,7 @@ export function AudioPlayer({
       <button
         type="button"
         onClick={handleToggle}
-        aria-label={isPlaying ? "Pause narration" : "Play narration"}
+        aria-label={isPlaying ? t("Pause narration", "Jeda narasi") : t("Play narration", "Putar narasi")}
         aria-pressed={isPlaying}
         className="tts-button relative inline-flex size-12 items-center justify-center rounded-full bg-stone-100 text-stone-900 transition-all duration-300 hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 dark:bg-stone-800 dark:text-stone-100 dark:hover:bg-stone-700"
       >
@@ -115,10 +122,10 @@ export function AudioPlayer({
 
       <p className="text-sm text-stone-600 dark:text-stone-400" aria-live="polite">
         {isPlaying
-          ? "Playing narration…"
+          ? t("Playing narration…", "Memainkan narasi…")
           : isPaused
-            ? "Narration paused"
-            : "Listen to the narration"}
+            ? t("Narration paused", "Narasi dijeda")
+            : t("Listen to the narration", "Dengarkan narasi")}
       </p>
     </div>
   );

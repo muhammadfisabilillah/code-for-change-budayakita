@@ -24,7 +24,7 @@ export function CultureCard({
   return (
     <article
       role="article"
-      aria-label={`Jelajahi ${title}`}
+      aria-label={`Explore ${title}`}
       className="group relative aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-sm border border-stone-200 bg-stone-100 focus-within:ring-2 focus-within:ring-stone-400 focus-within:ring-offset-2 dark:border-stone-800 dark:bg-stone-900"
     >
       <Image
@@ -56,7 +56,7 @@ export function CultureCard({
         href={href}
         className="absolute inset-0 z-20 rounded-sm focus:outline-none focus:ring-2 focus:ring-stone-400 focus:ring-offset-2"
       >
-        <span className="sr-only">Jelajahi {title}</span>
+        <span className="sr-only">Explore {title}</span>
       </Link>
     </article>
   );
