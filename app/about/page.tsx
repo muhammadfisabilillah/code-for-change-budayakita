@@ -37,8 +37,8 @@ const INDONESIAN_FEATURES: Record<string, string> = {
 const INDONESIAN_FEATURE_BODIES: Record<string, string> = {
   "Every interactive element is reachable and operable by keyboard, with a highly visible focus ring on each control.":
     "Setiap elemen interaktif dapat dicapai dan dioperasikan melalui keyboard, dengan cincin fokus yang sangat terlihat pada setiap kontrol.",
-  "Toggle the Black / White / Soft-blue palette from the navbar. Your preference is saved for next time.":
-    "Beralih palette hitam putih dan biru lembut dari navbar. Preferensi Anda disimpan untuk digunakan berikutnya.",
+  "Toggle the Black / White / Yellow palette from the navbar. Your preference is saved for next time.":
+    "Beralih palette hitam putih dan kuning dari navbar. Preferensi Anda disimpan untuk digunakan berikutnya.",
   "Audio and visual media include a toggleable transcript that serves as a full text alternative.":
     "Media audio dan visual mencakup transkrip yang dapat ditampilkan sebagai teks alternatif lengkap.",
   "Animations automatically respect your system’s prefers-reduced-motion setting.":
@@ -60,7 +60,7 @@ const FEATURES = [
   {
     icon: Contrast,
     title: "High contrast mode",
-    body: "Toggle the Black / White / Soft-blue palette from the navbar. Your preference is saved for next time.",
+    body: "Toggle the Black / White / Yellow palette from the navbar. Your preference is saved for next time.",
   },
   {
     icon: Captions,

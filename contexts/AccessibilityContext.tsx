@@ -17,7 +17,7 @@ interface AccessibilityContextValue {
   theme: Theme;
   /** Replace the current theme. */
   setTheme: (theme: Theme) => void;
-  /** True when the Black/White/Soft-blue high-contrast palette is active. */
+  /** True when the Black/White/Yellow high-contrast palette is active. */
   highContrast: boolean;
   /** Toggle high contrast on/off. */
   toggleHighContrast: () => void;

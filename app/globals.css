@@ -73,7 +73,7 @@
     --ring: 24 6% 83%;
   }
 
-  /* High contrast — pure black/white with a soft blue accent. */
+  /* High contrast — pure black/white with a yellow accent. */
   .hc,
   .high-contrast {
     --background: 0 0% 0%;
@@ -91,21 +91,21 @@
     --muted: 0 0% 12%;
     --muted-foreground: 0 0% 100%;
 
-    --accent: 213 94% 68%;
-    --accent-hover: 213 94% 60%;
-    --accent-dark: 213 94% 68%;
-    --accent-dark-hover: 213 94% 60%;
+    --accent: 48 96% 60%;
+    --accent-hover: 45 96% 50%;
+    --accent-dark: 48 96% 60%;
+    --accent-dark-hover: 45 96% 50%;
     --accent-foreground: 0 0% 0%;
 
-    --destructive: 213 94% 68%;
+    --destructive: 48 96% 60%;
     --destructive-foreground: 0 0% 0%;
 
-    --success: 213 94% 68%;
+    --success: 48 96% 60%;
     --success-foreground: 0 0% 0%;
 
     --border: 0 0% 100%;
     --input: 0 0% 100%;
-    --ring: 213 94% 68%;
+    --ring: 48 96% 60%;
   }
 }
 

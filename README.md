@@ -27,7 +27,7 @@ Built for the **Code for Change** hackathon.
 - **Theme System**
   - **Light** — warm off-white with terracotta accent
   - **Dark** — deep stone with a muted amber accent
-  - **High Contrast** — pure black/white with a soft blue accent
+  - **High Contrast** — pure black/white with a yellow accent
   - Preferences persist in `localStorage`; dark mode also respects the OS preference.
 - **Global Search** — Find any country or cultural tradition from the navbar (`Ctrl/⌘ + K`) with full keyboard navigation.
 - **Responsive & Performant** — Mobile-first layouts, optimized images via `next/image`, static pre-rendering for editorial routes, and graceful fallback to bundled seed data when Supabase is not configured.

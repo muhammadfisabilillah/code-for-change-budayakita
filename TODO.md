@@ -8,8 +8,8 @@ Target: hackathon submission in 4 days. Order matters — do the top items first
 - [x] Align header with the Architectural Editorial system.
 - [x] Neon data layer live and seeded (6 countries / 10 cultures / 10 accessibility records).
 - [ ] Proofread English copy once end-to-end (hero, mission, culture detail, about, metadata).
-- [ ] Run a clean build: `rm -rf .next && npm run typecheck && npm run lint && npm run build`.
-- [ ] Commit + push the English/header changes.
+- [x] Run a clean build: `rm -rf .next && npm run typecheck && npm run lint && npm run build`.
+- [x] Commit + push the English/header changes. (HEAD: `6750c59` — includes navbar/search/About/Indonesian completion)
 
 ## H-3 — Accessibility proof
 
@@ -19,6 +19,7 @@ Target: hackathon submission in 4 days. Order matters — do the top items first
 - [ ] Confirm TTS voice matches transcript language (`en-US` + English transcript).
 - [ ] Re-check alt text for every local photo.
 - [ ] Write a short "Accessibility commitment" note in README with what was tested (avoid over-claiming).
+- [ ] Reconcile high-contrast palette with spec: Black / White / **Yellow** (README currently says Black / White / Soft-blue).
 
 ## H-2 — Content & polish
 
