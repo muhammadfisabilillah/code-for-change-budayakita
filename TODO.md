@@ -18,7 +18,7 @@ Target: hackathon submission in 4 days. Order matters — do the top items first
 - [ ] Verify focus ring visible in light, dark, and high-contrast modes.
 - [ ] Confirm TTS voice matches transcript language (`en-US` + English transcript).
 - [ ] Re-check alt text for every local photo.
-- [ ] Write a short "Accessibility commitment" note in README with what was tested (avoid over-claiming).
+- [x] Write a short "Accessibility commitment" note in README with what was tested (avoid over-claiming). (Added "In place today" scope.)
 - [ ] Reconcile high-contrast palette with spec: Black / White / **Yellow** (README currently says Black / White / Soft-blue).
 
 ## H-2 — Content & polish

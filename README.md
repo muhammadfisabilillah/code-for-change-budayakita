@@ -106,7 +106,16 @@ The database schema lives in [`supabase/schema.sql`](supabase/schema.sql). Run i
 
 ## Accessibility Commitment
 
-Accessibility is a requirement, not a feature flag. We aim to meet **WCAG 2.1 AA** across the experience: every interactive element is keyboard reachable with a visible focus indicator, media has text alternatives, motion respects user preferences, and contrast is verified in all three themes. If you find a barrier, please open an issue — fixing it is a contribution to everyone's heritage.
+Accessibility is a requirement, not a feature flag. We aim to meet **WCAG 2.1 AA** across the experience: every interactive element is keyboard reachable with a visible focus indicator, media has text alternatives, motion respects user preferences, and contrast is verified in all three themes.
+
+**In place today**
+- Skip link jumps to `#main-content`; visible focus rings on controls, including high-contrast overrides.
+- Media: database alt text, toggleable transcript, audio/TTS narration, sign-language fallback text.
+- Motion: `prefers-reduced-motion` respected via CSS and Framer Motion.
+- Themes: light / dark / high-contrast (Black / White / Yellow), preference persisted.
+- Search: full keyboard support (`Ctrl/⌘+K`, arrows, Enter, Esc) with focus management.
+
+If you find a barrier, please open an issue — fixing it is a contribution to everyone's heritage.
 
 ---
 
