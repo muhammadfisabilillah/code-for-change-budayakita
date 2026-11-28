@@ -34,6 +34,14 @@ Built for the **Code for Change** hackathon.
 
 ---
 
+## 🎥 Demo
+
+[![BudayaKita Global — Accessibility & Culture Explorer Demo](https://img.youtube.com/vi/jMaKVgoRgm8/maxresdefault.jpg)](https://youtu.be/jMaKVgoRgm8)
+
+Watch the 60-second demo: hero → explore heritage → country → culture → TTS narration.
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
