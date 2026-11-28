@@ -34,7 +34,7 @@ Target: hackathon submission in 4 days. Order matters — do the top items first
 - [ ] Update README: Neon setup, `DATABASE_URL`, `npm run seed`, `/culture/[slug]`, TTS, themes, local photos.
 - [ ] Document fallback behaviour when `DATABASE_URL` is empty.
 - [ ] Add screenshots / short demo recording (60s): Hero → Explore Heritage → Country → Culture → TTS.
-- [ ] Final clean build + smoke test all routes (200).
+- [x] Final clean build + smoke test all routes (200). (Clean build passed; smoke tests: /, /about, /cultures, /countries, /culture/borobudur, /culture/pendet-dance, /culture/batik-writing → 200.)
 - [ ] Tag release: `git tag v1.0 && git push --tags`.
 - [ ] Verify GitHub repo is public and README renders correctly.
 
