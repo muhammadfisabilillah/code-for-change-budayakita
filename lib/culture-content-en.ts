@@ -142,7 +142,7 @@ export const cultureDetailsEn: CultureDetail[] = [] = [
     slug: "tari-saman",
     category: "Indonesia • Dance",
     title: "Tari Saman",
-    heroImage: "https://picsum.photos/seed/tari-saman/1200/800",
+    heroImage: "/images/cultures/tari-saman.jpg",
     photoCredit: "Illustrative placeholder · BudayaKita Global",
     photoCreditUrl: "",
     intro:
@@ -205,7 +205,7 @@ export const cultureDetailsEn: CultureDetail[] = [] = [
     slug: "edomae-sushi",
     category: "Japan • Food",
     title: "Edomae Sushi",
-    heroImage: "https://picsum.photos/seed/edomae-sushi/1200/800",
+    heroImage: "/images/cultures/edome-sushi.jpg",
     photoCredit: "Illustrative placeholder · BudayaKita Global",
     photoCreditUrl: "",
     intro:
@@ -247,7 +247,7 @@ export const cultureDetailsEn: CultureDetail[] = [] = [
     slug: "mole-poblano",
     category: "Mexico • Food",
     title: "Mole Poblano",
-    heroImage: "https://picsum.photos/seed/mole-poblano/1200/800",
+    heroImage: "/images/cultures/mole.jpg",
     photoCredit: "Illustrative placeholder · BudayaKita Global",
     photoCreditUrl: "",
     intro:
@@ -268,7 +268,7 @@ export const cultureDetailsEn: CultureDetail[] = [] = [
     slug: "opera-buffa",
     category: "Italy • Art",
     title: "Opera Buffa",
-    heroImage: "https://picsum.photos/seed/opera-buffa/1200/800",
+    heroImage: "/images/cultures/opera buffa.jpg",
     photoCredit: "Illustrative placeholder · BudayaKita Global",
     photoCreditUrl: "",
     intro:
