@@ -162,7 +162,7 @@ export function CultureChat() {
               ? "Buka Tanya BudayaKita"
               : "Open Ask BudayaKita"
           }
-          className="fixed bottom-4 right-4 z-40 grid size-16 place-items-center rounded-full border border-border bg-background shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transform-none motion-reduce:transition-none md:bottom-6 md:right-6"
+          className="fixed bottom-4 right-4 z-40 grid size-16 place-items-center rounded-full border-2 border-accent bg-background shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transform-none motion-reduce:transition-none md:bottom-6 md:right-6"
         >
           <Mascot state={mascotState} size={52} />
         </button>

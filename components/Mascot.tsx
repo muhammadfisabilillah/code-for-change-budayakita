@@ -156,7 +156,7 @@ export function Mascot({
         <motion.svg
           ref={svgRef}
           viewBox="0 0 100 100"
-          className="size-full overflow-visible"
+          className="size-full overflow-visible drop-shadow-md"
           role="presentation"
           animate={
             still
@@ -168,6 +168,14 @@ export function Mascot({
           }
           transition={{ duration: 4, repeat: still ? 0 : Infinity, ease: "easeInOut" }}
         >
+          {/* Soft halo keeps the mascot distinct from any page theme. */}
+          <circle
+            cx="50"
+            cy="54"
+            r="39"
+            fill="hsl(var(--accent))"
+            opacity="0.15"
+          />
           <motion.g
             data-part="body"
             style={{ transformBox: "fill-box", transformOrigin: "center" }}
@@ -183,51 +191,51 @@ export function Mascot({
               cx="50"
               cy="54"
               r="32"
-              fill="hsl(var(--background))"
-              stroke="hsl(var(--border))"
+              fill="hsl(var(--accent))"
+              stroke="hsl(var(--accent-foreground))"
               strokeWidth="2.5"
             />
             <path
               d="M25 47 Q50 58 75 47"
               fill="none"
-              stroke="hsl(var(--border))"
+              stroke="hsl(var(--accent-foreground))"
               strokeWidth="1.5"
-              opacity="0.7"
+              opacity="0.55"
             />
             <path
               d="M50 23 Q38 42 50 85 Q62 42 50 23"
               fill="none"
-              stroke="hsl(var(--border))"
+              stroke="hsl(var(--accent-foreground))"
               strokeWidth="1.5"
-              opacity="0.7"
+              opacity="0.55"
             />
           </motion.g>
 
           <g data-part="headband">
             <path
               d="M24 43 Q50 31 76 43 L75 49 Q50 37 25 49 Z"
-              fill="hsl(var(--accent))"
+              fill="hsl(var(--accent-foreground))"
             />
-            <path d="M40 38 l5 6 l5 -6 M56 38 l5 6 l5 -6" fill="none" stroke="hsl(var(--accent-foreground))" strokeWidth="1.8" />
+            <path d="M40 38 l5 6 l5 -6 M56 38 l5 6 l5 -6" fill="none" stroke="hsl(var(--accent))" strokeWidth="1.8" />
           </g>
 
           <motion.g data-part="eyes" style={{ x: smoothX, y: smoothY }}>
-            <ellipse cx="39" cy="55" rx="6" ry="8" fill="hsl(var(--foreground))" />
-            <ellipse cx="61" cy="55" rx="6" ry="8" fill="hsl(var(--foreground))" />
-            <circle cx="40" cy="56" r="2.4" fill="hsl(var(--background))" />
-            <circle cx="62" cy="56" r="2.4" fill="hsl(var(--background))" />
+            <ellipse cx="39" cy="55" rx="6" ry="8" fill="hsl(var(--background))" stroke="hsl(var(--accent-foreground))" strokeWidth="1.2" />
+            <ellipse cx="61" cy="55" rx="6" ry="8" fill="hsl(var(--background))" stroke="hsl(var(--accent-foreground))" strokeWidth="1.2" />
+            <circle cx="40" cy="56" r="2.4" fill="hsl(var(--accent))" />
+            <circle cx="62" cy="56" r="2.4" fill="hsl(var(--accent))" />
           </motion.g>
 
           <motion.g data-part="eyelids" style={{ transformBox: "fill-box", transformOrigin: "center" }} animate={{ scaleY: blinking && !still ? 1 : 0 }} transition={{ duration: 0.11 }}>
-            <ellipse cx="39" cy="55" rx="7" ry="9" fill="hsl(var(--background))" />
-            <ellipse cx="61" cy="55" rx="7" ry="9" fill="hsl(var(--background))" />
+            <ellipse cx="39" cy="55" rx="7" ry="9" fill="hsl(var(--background))" stroke="hsl(var(--accent-foreground))" strokeWidth="1.4" />
+            <ellipse cx="61" cy="55" rx="7" ry="9" fill="hsl(var(--background))" stroke="hsl(var(--accent-foreground))" strokeWidth="1.4" />
           </motion.g>
 
           <motion.path
             data-part="mouth"
             d="M42 71 Q50 77 58 71"
             fill="none"
-            stroke="hsl(var(--accent))"
+            stroke="hsl(var(--accent-foreground))"
             strokeWidth="2.8"
             strokeLinecap="round"
             style={{ transformBox: "fill-box", transformOrigin: "center" }}
@@ -252,8 +260,8 @@ export function Mascot({
             }
             transition={{ duration: 0.8, repeat: state === "wave" && !still ? 1 : 0 }}
           >
-            <circle cx="84" cy="62" r="7" fill="hsl(var(--background))" stroke="hsl(var(--border))" strokeWidth="2.5" />
-            <circle cx="16" cy="62" r="7" fill="hsl(var(--background))" stroke="hsl(var(--border))" strokeWidth="2.5" />
+            <circle cx="84" cy="62" r="7" fill="hsl(var(--accent))" stroke="hsl(var(--accent-foreground))" strokeWidth="2.5" />
+            <circle cx="16" cy="62" r="7" fill="hsl(var(--accent))" stroke="hsl(var(--accent-foreground))" strokeWidth="2.5" />
           </motion.g>
         </motion.svg>
       </span>
@@ -265,7 +273,7 @@ export function Mascot({
           aria-pressed={paused}
           aria-label={pauseLabel}
           title={pauseLabel}
-          className="absolute -bottom-1 -right-1 z-10 grid size-6 place-items-center rounded-full border border-border bg-background text-foreground shadow-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+          className="absolute -bottom-1 -right-1 z-10 grid size-6 place-items-center rounded-full border border-accent-foreground bg-accent text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
         >
           {paused ? (
             <Play aria-hidden="true" className="size-3" />
