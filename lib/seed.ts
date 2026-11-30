@@ -138,7 +138,7 @@ export const seedCultures: Culture[] = [
     name: "Opera Buffa",
     detail_desc:
       "Italian comic opera that flourished in the 18th century, using everyday characters, rapid patter, and ensemble finales to turn ordinary life into musical comedy.",
-    media_url: "/images/cultures/opera buffa.jpg",
+    media_url: "/images/cultures/opera-buffa.jpg",
     audio_narration_url: "",
     sign_language_gif_url: "",
   },

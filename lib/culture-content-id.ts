@@ -268,7 +268,7 @@ export const cultureDetailsId: CultureDetail[] = [] = [
     slug: "opera-buffa",
     category: "Italia ΓÇó Art",
     title: "Opera Buffa",
-    heroImage: "/images/cultures/opera buffa.jpg",
+    heroImage: "/images/cultures/opera-buffa.jpg",
     photoCredit: "Illustrative placeholder ┬╖ BudayaKita Global",
     photoCreditUrl: "",
     intro:
