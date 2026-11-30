@@ -127,7 +127,7 @@ export const seedCultures: Culture[] = [
     name: "Mole Poblano",
     detail_desc:
       "A legendary Puebla sauce blending chilies, spices, nuts, seeds, and a touch of chocolate into a complex, layered dish that can contain over 20 ingredients.",
-    media_url: "/images/cultures/mole.jpg",
+    media_url: "/images/cultures/mole-poblano.jpg",
     audio_narration_url: "",
     sign_language_gif_url: "",
   },

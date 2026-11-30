@@ -247,7 +247,7 @@ export const cultureDetailsEn: CultureDetail[] = [
     slug: "mole-poblano",
     category: "Mexico • Food",
     title: "Mole Poblano",
-    heroImage: "/images/cultures/mole.jpg",
+    heroImage: "/images/cultures/mole-poblano.jpg",
     photoCredit: "Illustrative placeholder · BudayaKita Global",
     photoCreditUrl: "",
     intro:
