@@ -15,7 +15,7 @@ export interface CultureDetail {
   relatedSlugs: string[];
 }
 
-export const cultureDetailsId: CultureDetail[] = [] = [
+export const cultureDetailsId: CultureDetail[] = [
   {
     slug: "borobudur",
     category: "Indonesia ΓÇó Architecture",
@@ -95,7 +95,7 @@ export const cultureDetailsId: CultureDetail[] = [] = [
     transcript:
       "Narasi: Air mendidih perlahan dalam ketel besi. Bambu whisk dikumpulkan dengan gerakan lembut, lalu teh hijau dikocok hingga berbusa halus. Mangkuk teh diputar sedikit sebelum diminum, sebagai tanda penghargaan terhadap bentuknya dan terhadap orang yang menyajikannya.",
     audioUrl: "",
-    relatedSlugs: ["borobudur", "giza-pyramids"],
+    relatedSlugs: ["borobudur", "edomae-sushi"],
   },
   {
     slug: "giza-pyramids",
@@ -115,7 +115,7 @@ export const cultureDetailsId: CultureDetail[] = [] = [
     transcript:
       "Narasi: Piramida Agung Giza menjulang di atas dataran gurun. Permukaannya terdiri dari ribuan blok batu yang tersusun dengan presisi tinggi. Di kejauhan, dua piramida lainnya melengkapi kompleks ini, menciptakan lanskap yang telah dikenali manusia selama ribuan tahun.",
     audioUrl: "",
-    relatedSlugs: ["kyoto-tea-ceremony", "borobudur"],
+    relatedSlugs: ["borobudur", "bharatanatyam"],
   },
   {
     slug: "bharatanatyam",

@@ -15,7 +15,7 @@ export interface CultureDetail {
   relatedSlugs: string[];
 }
 
-export const cultureDetailsEn: CultureDetail[] = [] = [
+export const cultureDetailsEn: CultureDetail[] = [
   {
     slug: "borobudur",
     category: "Indonesia • Architecture",
@@ -95,7 +95,7 @@ export const cultureDetailsEn: CultureDetail[] = [] = [
     transcript:
       "Narration: Water boils slowly in an iron kettle. A bamboo whisk moves gently, whipping green tea into a fine foam. The bowl is turned slightly before drinking, a sign of respect for its form and for the person who prepared it.",
     audioUrl: "",
-    relatedSlugs: ["borobudur", "giza-pyramids"],
+    relatedSlugs: ["borobudur", "edomae-sushi"],
   },
   {
     slug: "giza-pyramids",
@@ -115,7 +115,7 @@ export const cultureDetailsEn: CultureDetail[] = [] = [
     transcript:
       "Narration: The Great Pyramid of Giza rises above the desert plain. Its surface is made of thousands of stone blocks set with remarkable precision. In the distance, two other pyramids complete the complex, creating a landscape recognized by humans for thousands of years.",
     audioUrl: "",
-    relatedSlugs: ["kyoto-tea-ceremony", "borobudur"],
+    relatedSlugs: ["borobudur", "bharatanatyam"],
   },
   {
     slug: "bharatanatyam",
