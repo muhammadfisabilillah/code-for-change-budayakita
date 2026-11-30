@@ -56,10 +56,10 @@ const STOPWORDS = new Set([
   "the", "a", "an", "and", "or", "of", "in", "on", "for", "to", "with",
   "is", "are", "was", "were", "be", "can", "could", "would", "should",
   "what", "which", "who", "where", "when", "why", "how", "tell", "about",
-  "from", "does", "did", "do", "you", "please", "me", "more", "some",
+  "from", "does", "did", "do", "you", "please", "me", "more", "some", "come",
   "apa", "dan", "yang", "di", "dari", "untuk", "dengan", "bagaimana",
-  "mengapa", "dimana", "cerita", "ceritakan", "tahu", "budaya", "negara",
-  "tradisi", "saya", "kami", "iya", "ada", "ini", "itu",
+  "mengapa", "dimana", "mana", "asal", "cerita", "ceritakan", "tahu",
+  "budaya", "negara", "tradisi", "saya", "kami", "iya", "ada", "ini", "itu",
 ]);
 
 function normalize(text: string): string {
@@ -222,7 +222,7 @@ export function retrieve(question: string, language: ChatLanguage): RetrievalRes
   const context = ranked
     .map(({ doc }) =>
       [
-        `Title: ${doc.titles.en} / ${doc.titles.id}`,
+        `Title: ${doc.titles.en}${doc.titles.id === doc.titles.en ? "" : ` / ${doc.titles.id}`}`,
         `Category: ${doc.categories.en}`,
         `Summary: ${doc.intros.en}`,
         `Details: ${truncate(doc.bodies.en || doc.intros.en, 900)}`,

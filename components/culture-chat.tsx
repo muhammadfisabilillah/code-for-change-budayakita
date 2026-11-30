@@ -58,10 +58,19 @@ export function CultureChat() {
       setLoading(true);
 
       try {
+        const history = messages.slice(-6).map(({ role, text }) => ({
+          role,
+          text,
+        }));
+        const lastAssistant = [...messages]
+          .reverse()
+          .find((message) => message.role === "assistant");
+        const topic = lastAssistant?.sources?.[0]?.title ?? "";
+
         const response = await fetch("/api/ask", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: clean, language }),
+          body: JSON.stringify({ question: clean, language, history, topic }),
         });
         const data = (await response.json()) as {
           answer?: string;
@@ -97,7 +106,7 @@ export function CultureChat() {
         setLoading(false);
       }
     },
-    [language, loading],
+    [language, loading, messages],
   );
 
   return (
