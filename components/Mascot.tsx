@@ -57,23 +57,14 @@ export interface MascotProps {
   state?: MascotState;
   size?: number;
   className?: string;
-  /** Show the WCAG 2.2.2 pause control next to the decorative artwork. */
-  showPauseToggle?: boolean;
 }
 
 /**
  * "Kita" — an original, inclusive atlas companion drawn entirely with SVG
- * primitives. The artwork is decorative and hidden from assistive tech; the
- * optional pause button is a sibling outside the aria-hidden subtree.
+ * primitives. The artwork is decorative and hidden from assistive tech.
  */
-export function Mascot({
-  state = "idle",
-  size = 64,
-  className,
-  showPauseToggle = false,
-}: MascotProps) {
-  const { language } = useLanguage();
-  const { paused, toggle } = useMascotMotion();
+export function Mascot({ state = "idle", size = 64, className }: MascotProps) {
+  const { paused } = useMascotMotion();
   const prefersReduced = Boolean(useReducedMotion());
   const still = paused || prefersReduced;
 
@@ -143,14 +134,6 @@ export function Mascot({
     return () => window.removeEventListener("pointermove", onMove);
   }, [still, finePointer, state, pupilX, pupilY]);
 
-  const pauseLabel = paused
-    ? language === "id"
-      ? "Lanjutkan animasi maskot"
-      : "Resume mascot animation"
-    : language === "id"
-      ? "Jeda animasi maskot"
-      : "Pause mascot animation";
-
   return (
     <span
       className={cn("relative inline-flex shrink-0 align-middle", className)}
@@ -216,7 +199,7 @@ export function Mascot({
             rx="23"
             ry="20"
             fill="hsl(var(--background))"
-            stroke="hsl(var(--accent-foreground))"
+            stroke="hsl(var(--accent))"
             strokeWidth="1.5"
           />
 
@@ -249,8 +232,8 @@ export function Mascot({
             animate={{ scaleY: blinking && !still ? 1 : 0 }}
             transition={{ duration: 0.11 }}
           >
-            <ellipse cx="40" cy="51" rx="6" ry="8" fill="hsl(var(--background))" stroke="hsl(var(--accent-foreground))" strokeWidth="1.5" />
-            <ellipse cx="60" cy="51" rx="6" ry="8" fill="hsl(var(--background))" stroke="hsl(var(--accent-foreground))" strokeWidth="1.5" />
+            <ellipse cx="40" cy="51" rx="6" ry="8" fill="hsl(var(--background))" stroke="hsl(var(--accent))" strokeWidth="1.5" />
+            <ellipse cx="60" cy="51" rx="6" ry="8" fill="hsl(var(--background))" stroke="hsl(var(--accent))" strokeWidth="1.5" />
           </motion.g>
 
           <circle cx="31" cy="59" r="3" fill="hsl(var(--accent))" opacity="0.5" />
@@ -280,7 +263,7 @@ export function Mascot({
             rx="16"
             ry="8"
             fill="hsl(var(--background))"
-            stroke="hsl(var(--accent-foreground))"
+            stroke="hsl(var(--accent))"
             strokeWidth="1.5"
           />
 
@@ -295,23 +278,36 @@ export function Mascot({
           </motion.g>
         </motion.svg>
       </span>
-
-      {showPauseToggle ? (
-        <button
-          type="button"
-          onClick={toggle}
-          aria-pressed={paused}
-          aria-label={pauseLabel}
-          title={pauseLabel}
-          className="absolute -bottom-1 -right-1 z-10 grid size-6 place-items-center rounded-full border border-accent-foreground bg-accent text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
-        >
-          {paused ? (
-            <Play aria-hidden="true" className="size-3" />
-          ) : (
-            <Pause aria-hidden="true" className="size-3" />
-          )}
-        </button>
-      ) : null}
     </span>
+  );
+}
+
+/** WCAG 2.2.2 pause control, kept outside the decorative aria-hidden subtree. */
+export function MascotPauseButton() {
+  const { language } = useLanguage();
+  const { paused, toggle } = useMascotMotion();
+  const label = paused
+    ? language === "id"
+      ? "Lanjutkan animasi maskot"
+      : "Resume mascot animation"
+    : language === "id"
+      ? "Jeda animasi maskot"
+      : "Pause mascot animation";
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={paused}
+      aria-label={label}
+      title={label}
+      className="grid size-8 shrink-0 place-items-center rounded-sm border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+    >
+      {paused ? (
+        <Play aria-hidden="true" className="size-4" />
+      ) : (
+        <Pause aria-hidden="true" className="size-4" />
+      )}
+    </button>
   );
 }

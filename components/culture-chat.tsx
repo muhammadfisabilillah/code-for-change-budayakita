@@ -17,6 +17,11 @@ const Mascot = dynamic(
   { ssr: false },
 );
 
+const MascotPauseButton = dynamic(
+  () => import("@/components/Mascot").then((mod) => mod.MascotPauseButton),
+  { ssr: false },
+);
+
 type Message = {
   id: number;
   role: "user" | "assistant";
@@ -179,7 +184,7 @@ export function CultureChat() {
         >
           <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
             <div className="flex items-start gap-3">
-              <Mascot state={mascotState} size={44} showPauseToggle />
+              <Mascot state={mascotState} size={48} />
               <div>
                 <Dialog.Title className="text-base font-semibold tracking-tight text-foreground sm:text-lg">
                   <T en="Ask BudayaKita" id="Tanya BudayaKita" />
@@ -192,6 +197,7 @@ export function CultureChat() {
                 </Dialog.Description>
               </div>
             </div>
+            <MascotPauseButton />
             <Dialog.Close asChild>
               <Button
                 variant="ghost"
