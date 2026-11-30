@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import * as Dialog from "@radix-ui/react-dialog";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Loader2, MessageCircle, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,12 @@ import { T } from "@/components/ui/T";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
 import type { ChatLanguage, ChatSource } from "@/lib/chat-knowledge";
+import type { MascotState } from "@/components/Mascot";
+
+const Mascot = dynamic(
+  () => import("@/components/Mascot").then((mod) => mod.Mascot),
+  { ssr: false },
+);
 
 type Message = {
   id: number;
@@ -39,9 +46,24 @@ export function CultureChat() {
   const [input, setInput] = React.useState("");
   const [messages, setMessages] = React.useState<Message[]>([]);
   const [loading, setLoading] = React.useState(false);
+  const [mascotState, setMascotState] = React.useState<MascotState>("idle");
+  const mascotTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const nextId = React.useRef(0);
   const logRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
+
+  const flashMascot = React.useCallback((next: MascotState, ms = 1600) => {
+    setMascotState(next);
+    if (mascotTimer.current) clearTimeout(mascotTimer.current);
+    mascotTimer.current = setTimeout(() => setMascotState("idle"), ms);
+  }, []);
+
+  React.useEffect(
+    () => () => {
+      if (mascotTimer.current) clearTimeout(mascotTimer.current);
+    },
+    [],
+  );
 
   React.useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
@@ -56,6 +78,7 @@ export function CultureChat() {
       setMessages((current) => [...current, { id: id(), role: "user", text: clean }]);
       setInput("");
       setLoading(true);
+      setMascotState("thinking");
 
       try {
         const history = messages.slice(-6).map(({ role, text }) => ({
@@ -90,7 +113,9 @@ export function CultureChat() {
             mode: data.mode ?? "retrieval",
           },
         ]);
+        flashMascot("speaking", 2200);
       } catch {
+        setMascotState("idle");
         setMessages((current) => [
           ...current,
           {
@@ -104,9 +129,10 @@ export function CultureChat() {
         ]);
       } finally {
         setLoading(false);
+        setMascotState((current) => (current === "thinking" ? "idle" : current));
       }
     },
-    [language, loading, messages],
+    [language, loading, messages, flashMascot],
   );
 
   return (
@@ -126,6 +152,22 @@ export function CultureChat() {
         </Button>
       </Dialog.Trigger>
 
+      <Dialog.Trigger asChild>
+        <button
+          type="button"
+          onPointerEnter={() => flashMascot("wave", 1500)}
+          onClick={() => flashMascot("wave", 1500)}
+          aria-label={
+            language === "id"
+              ? "Buka Tanya BudayaKita"
+              : "Open Ask BudayaKita"
+          }
+          className="fixed bottom-4 right-4 z-40 grid size-16 place-items-center rounded-full border border-border bg-background shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transform-none motion-reduce:transition-none md:bottom-6 md:right-6"
+        >
+          <Mascot state={mascotState} size={52} />
+        </button>
+      </Dialog.Trigger>
+
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[60] bg-stone-950/60 backdrop-blur-[2px]" />
         <Dialog.Content
@@ -136,16 +178,19 @@ export function CultureChat() {
           className="fixed left-1/2 top-1/2 z-[61] flex max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg border border-border bg-background shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
-            <div>
-              <Dialog.Title className="text-base font-semibold tracking-tight text-foreground sm:text-lg">
-                <T en="Ask BudayaKita" id="Tanya BudayaKita" />
-              </Dialog.Title>
-              <Dialog.Description className="mt-1 text-xs text-muted-foreground">
-                <T
-                  en="Answers come from our curated collection of cultures."
-                  id="Jawaban bersumber dari koleksi budaya kami."
-                />
-              </Dialog.Description>
+            <div className="flex items-start gap-3">
+              <Mascot state={mascotState} size={44} showPauseToggle />
+              <div>
+                <Dialog.Title className="text-base font-semibold tracking-tight text-foreground sm:text-lg">
+                  <T en="Ask BudayaKita" id="Tanya BudayaKita" />
+                </Dialog.Title>
+                <Dialog.Description className="mt-1 text-xs text-muted-foreground">
+                  <T
+                    en="Answers come from our curated collection of cultures."
+                    id="Jawaban bersumber dari koleksi budaya kami."
+                  />
+                </Dialog.Description>
+              </div>
             </div>
             <Dialog.Close asChild>
               <Button
