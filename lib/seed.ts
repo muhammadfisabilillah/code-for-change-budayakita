@@ -10,12 +10,8 @@ import type {
  *
  * Used as a graceful fallback when Supabase is not configured (local dev,
  * CI, static previews). When Supabase env vars are present, `lib/data.ts`
- * reads live rows instead. Image URLs use deterministic picsum seeds so the
- * UI is populated even offline.
+ * reads live rows instead.
  */
-
-const img = (seed: string) =>
-  `https://picsum.photos/seed/${encodeURIComponent(seed)}/1200/800`;
 
 export const seedCountries: Country[] = [
   {
@@ -76,7 +72,7 @@ export const seedCultures: Culture[] = [
     name: "Tari Saman",
     detail_desc:
       "The 'Dance of a Thousand Hands' from Aceh. Performers kneel in a tight row, moving in flawless unison with rapid claps, chest pats, and body sways — a mesmerizing display of communal discipline.",
-    media_url: img("tari-saman"),
+    media_url: "/images/cultures/tari-saman.jpg",
     audio_narration_url: "",
     sign_language_gif_url: "",
   },
@@ -109,7 +105,7 @@ export const seedCultures: Culture[] = [
     name: "Edomae Sushi",
     detail_desc:
       "Tokyo Bay sushi refined over centuries, where vinegared rice is paired with seafood cured or simmered to concentrate flavor — a study in seasonality and restraint.",
-    media_url: img("edomae-sushi"),
+    media_url: "/images/cultures/edome-sushi.jpg",
     audio_narration_url: "",
     sign_language_gif_url: "",
   },
@@ -131,7 +127,7 @@ export const seedCultures: Culture[] = [
     name: "Mole Poblano",
     detail_desc:
       "A legendary Puebla sauce blending chilies, spices, nuts, seeds, and a touch of chocolate into a complex, layered dish that can contain over 20 ingredients.",
-    media_url: img("mole-poblano"),
+    media_url: "/images/cultures/mole.jpg",
     audio_narration_url: "",
     sign_language_gif_url: "",
   },
@@ -142,7 +138,7 @@ export const seedCultures: Culture[] = [
     name: "Opera Buffa",
     detail_desc:
       "Italian comic opera that flourished in the 18th century, using everyday characters, rapid patter, and ensemble finales to turn ordinary life into musical comedy.",
-    media_url: img("opera-buffa"),
+    media_url: "/images/cultures/opera buffa.jpg",
     audio_narration_url: "",
     sign_language_gif_url: "",
   },
