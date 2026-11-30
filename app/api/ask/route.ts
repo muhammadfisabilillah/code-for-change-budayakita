@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { retrieve, type ChatLanguage } from "@/lib/chat-knowledge";
+import { retrieve, tokenize, type ChatLanguage } from "@/lib/chat-knowledge";
 
 export const runtime = "nodejs";
 
@@ -42,6 +42,53 @@ function parseHistory(value: unknown): ChatTurn[] {
     if (text) turns.push({ role: raw.role, text });
   }
   return turns;
+}
+
+const SMALL_TALK: Record<ChatLanguage, Set<string>> = {
+  en: new Set([
+    "hi", "hello", "hey", "yo", "thanks", "thank you", "cool", "nice",
+    "awesome", "great", "good", "ok", "okay", "wow", "lol", "haha",
+    "hahaha", "wkwk", "wkwkwk", "help", "who are you", "what can you do",
+    "how are you",
+  ]),
+  id: new Set([
+    "halo", "hai", "hi", "hello", "hey", "keren", "mantap", "mantul",
+    "bagus", "oke", "ok", "makasih", "terima kasih", "wkwk", "wkwkwk",
+    "haha", "hahaha", "hehe", "apa kabar", "siapa kamu", "bisa apa",
+    "tolong", "help", "yaudah", "sip",
+  ]),
+};
+
+const SMALL_TALK_ANSWER: Record<ChatLanguage, string> = {
+  en: "Hi! I can tell you about any culture or country in our collection. What would you like to explore?",
+  id: "Halo! Saya bisa cerita soal budaya atau negara apa saja di koleksi kami. Mau tahu apa dulu?",
+};
+
+function isSmallTalk(question: string, language: ChatLanguage): boolean {
+  const normalized = question
+    .toLowerCase()
+    .replace(/[?!.,!]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (SMALL_TALK[language].has(normalized)) return true;
+  return /^(wk|ha|he|hi|lol){2,}$/.test(normalized.replace(/\s/g, ""));
+}
+
+const FOLLOW_UP_CUES: Record<ChatLanguage, string[]> = {
+  en: [
+    "it", "that", "this", "where", "why", "how", "explain", "more",
+    "tell me", "detail", "another", "also", "then", "what about",
+  ],
+  id: [
+    "itu", "dia", "dari mana", "asal", "kenapa", "mengapa", "bagaimana",
+    "jelaskan", "ceritakan", "lebih", "lagi", "lanjut", "seperti apa",
+    "apa bedanya", "kalau",
+  ],
+};
+
+function isFollowUp(question: string, language: ChatLanguage): boolean {
+  const normalized = question.toLowerCase();
+  return FOLLOW_UP_CUES[language].some((cue) => normalized.includes(cue));
 }
 
 function systemPrompt(language: ChatLanguage, context: string): string {
@@ -103,11 +150,30 @@ export async function POST(request: Request) {
       );
     }
 
+    // Greetings and acknowledgements are not questions — answer warmly and
+    // skip both retrieval and the LLM. They were the main source of "why does
+    // every message answer about rendang?" reports.
+    if (isSmallTalk(question, language)) {
+      return NextResponse.json({
+        answer: SMALL_TALK_ANSWER[language],
+        sources: [],
+        found: false,
+        mode: "chat",
+      });
+    }
+
     // Deterministic, grounded retrieval — always available, even without a key.
     // Follow-ups ("where is it from?") often carry no searchable keyword, so
     // retry with the last discussed topic + previous question as context.
+    // Only do this when the message actually looks like a follow-up.
     let result = await retrieve(question, language);
-    if (!result.found) {
+    const questionTokens = tokenize(question);
+    const looksAnaphoric =
+      questionTokens.length <= 2 ||
+      /^(dari mana|kenapa|mengapa|bagaimana|seperti apa|apa bedanya|lanjut|tell me more|where|why|how)\b/i.test(
+        question.trim(),
+      );
+    if (!result.found && topic && isFollowUp(question, language) && looksAnaphoric) {
       const recentUser =
         [...history].reverse().find((turn) => turn.role === "user")?.text ?? "";
       const resolvedQuery = [topic, recentUser, question]

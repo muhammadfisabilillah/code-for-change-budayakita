@@ -71,7 +71,7 @@ function normalize(text: string): string {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
-function tokenize(question: string): string[] {
+export function tokenize(question: string): string[] {
   return normalize(question)
     .split(/[^a-z0-9]+/)
     .filter((token) => token.length >= 3 && !STOPWORDS.has(token));

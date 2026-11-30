@@ -15,7 +15,7 @@ type Message = {
   role: "user" | "assistant";
   text: string;
   sources?: ChatSource[];
-  mode?: "llm" | "retrieval";
+  mode?: "llm" | "retrieval" | "chat";
 };
 
 const SUGGESTIONS: Record<ChatLanguage, string[]> = {
@@ -75,7 +75,7 @@ export function CultureChat() {
         const data = (await response.json()) as {
           answer?: string;
           sources?: ChatSource[];
-          mode?: "llm" | "retrieval";
+          mode?: "llm" | "retrieval" | "chat";
           error?: string;
         };
         if (!response.ok) throw new Error(data.error ?? "Request failed");
@@ -226,7 +226,7 @@ export function CultureChat() {
                         ))}
                       </ul>
                     ) : null}
-                    {message.role === "assistant" ? (
+                    {message.role === "assistant" && message.mode !== "chat" ? (
                       <p className="mt-2 text-[10px] uppercase tracking-widest text-muted-foreground">
                         {message.mode === "llm" ? (
                           <T en="Grounded answer" id="Jawaban berbasis sumber" />
