@@ -30,6 +30,7 @@ Built for the **Code for Change** hackathon.
   - **High Contrast** — pure black/white with a yellow accent
   - Preferences persist in `localStorage`; dark mode also respects the OS preference.
 - **Global Search** — Find any country or cultural tradition from the navbar (`Ctrl/⌘ + K`) with full keyboard navigation.
+- **Ask BudayaKita** — Ask about a culture or country in English or Indonesian. Answers are grounded in our curated collection; they use Groq when `GROQ_API_KEY` is configured, and fall back to deterministic curated search when no key is available. No key required to use the feature.
 - **Responsive & Performant** — Mobile-first layouts, optimized images via `next/image`, static pre-rendering for editorial routes, and graceful fallback to bundled seed data when Supabase is not configured.
 
 ---
@@ -49,7 +50,7 @@ Watch the 60-second demo: hero → explore heritage → country → culture → 
 | Framework | Next.js 14 (App Router) |
 | Language | TypeScript |
 | Styling | Tailwind CSS |
-| UI Primitives | Radix UI (`@radix-ui/react-slot`) |
+| UI Primitives | Radix UI (`@radix-ui/react-slot`, `@radix-ui/react-dialog`) |
 | Backend | Supabase (PostgreSQL, read-only anon access) |
 | Animation | Framer Motion |
 | Icons | Lucide React |
@@ -86,9 +87,12 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_SUPABASE_URL` | Public Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public anon key (read-only access) |
 | `SUPABASE_URL` | Used by the seeder script |
-| `SUPABASE_SERVICE_ROLE_KEY` | **Server-only** key used by `npm run seed`; never expose it in browser code |
+| `SUPABASE_SERVICE_ROLE_KEY` | **Server-only** key used by `npm run seed:supabase`; never expose it in browser code |
+| `DATABASE_URL` | Neon connection string (primary data source). When empty, bundled seed data is used. |
+| `GROQ_API_KEY` | **Optional, server-only.** Groq API key for natural-language answers in Ask BudayaKita. Get a free key at [console.groq.com/keys](https://console.groq.com/keys). |
+| `GROQ_MODEL` | Optional Groq model override (default: `openai/gpt-oss-20b`). |
 
-If the public variables are empty, the app automatically falls back to the curated data in `lib/seed.ts`.
+If `DATABASE_URL` is empty, the app automatically falls back to the curated data in `lib/seed.ts`. If `GROQ_API_KEY` is empty, Ask BudayaKita automatically uses curated search instead of an external API.
 
 ### Run the Development Server
 
@@ -122,6 +126,7 @@ Accessibility is a requirement, not a feature flag. We aim to meet **WCAG 2.1 AA
 - Motion: `prefers-reduced-motion` respected via CSS and Framer Motion.
 - Themes: light / dark / high-contrast (Black / White / Yellow), preference persisted.
 - Search: full keyboard support (`Ctrl/⌘+K`, arrows, Enter, Esc) with focus management.
+- Assistant: keyboard-operable dialog, `aria-live` response announcements, focus returned to the trigger, EN/ID labels, and no dependence on an external API.
 
 If you find a barrier, please open an issue — fixing it is a contribution to everyone's heritage.
 

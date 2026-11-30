@@ -18,13 +18,13 @@ export interface CultureDetail {
 export const cultureDetailsId: CultureDetail[] = [
   {
     slug: "borobudur",
-    category: "Indonesia ΓÇó Architecture",
+    category: "Indonesia • Arsitektur",
     title: "Candi Borobudur",
     heroImage: "/images/cultures/borobudur.jpg",
-    photoCredit: "Photo ┬╖ BudayaKita Global collection",
+    photoCredit: "Photo · BudayaKita Global collection",
     photoCreditUrl: "",
     intro:
-      "Bangun di atas bukit hijau Magelang, Borobudur bukan sekadar candi ΓÇö ia adalah mandala raksasa yang mengajak pejalan kaki untuk naik menuju pencerahan, tingkat demi tingkat.",
+      "Bangun di atas bukit hijau Magelang, Borobudur bukan sekadar candi — ia adalah mandala raksasa yang mengajak pejalan kaki untuk naik menuju pencerahan, tingkat demi tingkat.",
     body: [
       "Dibangun pada abad ke-9 di bawah dinasti Syailendra, Candi Borobudur merupakan monumen Buddha terbesar di dunia. Terdiri dari sembilan tingkat platform yang dihiasi 2.672 panel relief dan 504 arca Buddha, bangunan ini dirancang sebagai sebuah mandala: representasi kosmos dalam bentuk batu andesit.",
       "Setiap pagi, kabut tipis menyelimuti candi saat matahari terbit di balik perbukitan Menoreh. Momen ini dianggap sebagai salah satu pengalaman visual paling ikonik di Asia Tenggara, dan menjadi alasan mengapa Borobudur terus menarik peziarah maupun pelancong dari seluruh dunia.",
@@ -39,13 +39,13 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "pendet-dance",
-    category: "Indonesia ΓÇó Dance",
+    category: "Indonesia • Tari",
     title: "Tari Pendet",
     heroImage: "https://picsum.photos/seed/pendet-dance/1200/800",
-    photoCredit: "Illustrative placeholder ┬╖ BudayaKita Global",
+    photoCredit: "Illustrative placeholder · BudayaKita Global",
     photoCreditUrl: "https://picsum.photos",
     intro:
-      "Sebuah tarian sambutan dari Bali yang geraknya lembut, berurutan, dan penuh makna ΓÇö seolah mengundang penonton untuk masuk ke dalam ruang upacara.",
+      "Sebuah tarian sambutan dari Bali yang geraknya lembut, berurutan, dan penuh makna — seolah mengundang penonton untuk masuk ke dalam ruang upacara.",
     body: [
       "Tari Pendet berasal dari wilayah Bali dan awalnya dipertunjukkan sebagai bagian dari rangkaian upacara keagamaan. Para penari bergerak secara berkelompok, membawa bunga, dan menyajikannya sebagai simbol sambutan serta penghormatan.",
       "Gerakannya yang halus dan berulang memberi kesan tenang sekaligus khidmat. Seiring waktu, tarian ini juga tampil di luar konteks upacara, namun tetap menjaga kesan hormat dan kebersamaan yang menjadi intinya.",
@@ -59,10 +59,10 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "batik-writing",
-    category: "Indonesia ΓÇó Art",
+    category: "Indonesia • Seni",
     title: "Batik Tulis",
     heroImage: "https://picsum.photos/seed/batik-writing/1200/800",
-    photoCredit: "Illustrative placeholder ┬╖ BudayaKita Global",
+    photoCredit: "Illustrative placeholder · BudayaKita Global",
     photoCreditUrl: "https://picsum.photos",
     intro:
       "Satu helai kain, berbulan-bulan kesabaran. Batik tulis menyimpan jejak tangan yang tak bisa digantikan oleh mesin.",
@@ -79,10 +79,10 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "kyoto-tea-ceremony",
-    category: "Jepang ΓÇó Tradition",
+    category: "Jepang • Tradisi",
     title: "Upacara Teh Kyoto",
     heroImage: "/images/cultures/upacara-teh-tokyo-detail.jpg",
-    photoCredit: "Photo ┬╖ BudayaKita Global collection",
+    photoCredit: "Photo · BudayaKita Global collection",
     photoCreditUrl: "",
     intro:
       "Dalam ruang teh Kyoto, setiap gerakan diukur oleh keheningan. Seduhannya sederhana, tetapi perhatian yang menyertainya menjadi inti dari upacara ini.",
@@ -99,13 +99,13 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "giza-pyramids",
-    category: "Mesir ΓÇó History",
+    category: "Mesir • Sejarah",
     title: "Piramida Giza",
     heroImage: "/images/cultures/piramida-giza.jpg",
-    photoCredit: "Photo ┬╖ BudayaKita Global collection",
+    photoCredit: "Photo · BudayaKita Global collection",
     photoCreditUrl: "",
     intro:
-      "Di tepi gurun, piramida Giza berdiri sebagai jejak ambisi manusia yang menantang waktu ΓÇö tiga monumen yang masih menyimpan pertanyaan hingga hari ini.",
+      "Di tepi gurun, piramida Giza berdiri sebagai jejak ambisi manusia yang menantang waktu — tiga monumen yang masih menyimpan pertanyaan hingga hari ini.",
     body: [
       "Piramida Agung Giza dibangun sekitar 2.500 tahun lalu sebagai makam Firaun Khufu. Bersama piramida Khafre dan Menkaure, kompleks ini menjadi bagian dari lanskap pemakaman kerajaan yang mencerminkan kepercayaan Mesir kuno akan kehidupan setelah mati.",
       "Presisi konstruksinya masih menjadi subjek kajian: blok-blok batu kapur diatur sedemikian rupa sehingga sudut dan orientasinya selaras dengan langit malam. Hingga kini, situs ini tetap menjadi pengingat akan kemampuan teknik dan organisasi kerja masa lampau.",
@@ -119,16 +119,16 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "bharatanatyam",
-    category: "India ΓÇó Dance",
+    category: "India • Tari",
     title: "Bharatanatyam",
     heroImage: "/images/cultures/bharatanatyam.jpg",
-    photoCredit: "Photo ┬╖ BudayaKita Global collection",
+    photoCredit: "Photo · BudayaKita Global collection",
     photoCreditUrl: "",
     intro:
       "Satu tubuh bisa menjadi seluruh cerita. Dalam Bharatanatyam, gerak kecil jari menyimpan makna, dan setiap pijakan mengubah lantai menjadi panggung penghayatan.",
     body: [
       "Bharatanatyam adalah bentuk tari klasik tertua dari Tamil Nadu, India Selatan. Akarnya dapat ditelusuri lebih dari dua ribu tahun lalu, ketika tarian ini dipersembahkan di kuil sebagai bagian dari ibadah.",
-      "Tari ini dikenal karena kombinasi mudra ΓÇö gesture tangan yang sarat makna ΓÇö serta ekspresi wajah dan irama kaki yang presisi. Penari menguasai keseimbangan antara bhava (perasaan), raga (keindahan), dan tala (ritme).",
+      "Tari ini dikenal karena kombinasi mudra — gesture tangan yang sarat makna — serta ekspresi wajah dan irama kaki yang presisi. Penari menguasai keseimbangan antara bhava (perasaan), raga (keindahan), dan tala (ritme).",
       "Kostum merah dengan perhiasan emas, rambut yang dihias, dan pencahayaan hangat sering menjadi ciri khas pertunjukannya. Di balik keindahan visual itu, ada latihan bertahun-tahun untuk menjaga setiap gerak tetap tajam dan penuh arti.",
     ],
     altText:
@@ -140,10 +140,10 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "tari-saman",
-    category: "Indonesia ΓÇó Dance",
+    category: "Indonesia • Tari",
     title: "Tari Saman",
     heroImage: "/images/cultures/tari-saman.jpg",
-    photoCredit: "Illustrative placeholder ┬╖ BudayaKita Global",
+    photoCredit: "Illustrative placeholder · BudayaKita Global",
     photoCreditUrl: "",
     intro:
       "Baris yang diam menjadi badai. Dalam Tari Saman, sembilan orang bergerak seperti satu tubuh dari ribuan tangan.",
@@ -161,10 +161,10 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "rendang",
-    category: "Indonesia ΓÇó Food",
+    category: "Indonesia • Kuliner",
     title: "Rendang",
     heroImage: "/images/cultures/rendang.jpg",
-    photoCredit: "Photo ┬╖ BudayaKita Global collection",
+    photoCredit: "Photo · BudayaKita Global collection",
     photoCreditUrl: "",
     intro:
       "Bukan sekadar masakan, Rendang adalah proses. Beberapa jam dicampur bumbu, diamati, dan dikelola hingga menjadi resep yang kuat.",
@@ -182,15 +182,15 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "ikebana",
-    category: "Jepang ΓÇó Art",
+    category: "Jepang • Seni",
     title: "Ikebana",
     heroImage: "/images/cultures/ikebana.jpg",
-    photoCredit: "Photo ┬╖ BudayaKita Global collection",
+    photoCredit: "Photo · BudayaKita Global collection",
     photoCreditUrl: "",
     intro:
       "Di ruang yang tenang, satu cabang bisa menjadi cerita. Ikebana mengajarkan seni berhenti.",
     body: [
-      "Ikebana, atau kado (ΓÇÿjalan bungaΓÇÖ), adalah seni menata bunga khas Jepang. Fokusnya bukan kepadatan bunga, tapi keseimbangan, asimetri, dan ruang kosong.",
+      "Ikebana, atau kado (“jalan bunga”), adalah seni menata bunga khas Jepang. Fokusnya bukan kepadatan bunga, tapi keseimbangan, asimetri, dan ruang kosong.",
       "Tiap tangkai, daun, dan bunga diletakkan dengan maksud untuk mencerminkan bentuk dalam alam. Aliran seperti rikka, kyohi, dan ohara memiliki aturan berbeda, namun sama-sama menghargai minimalisme.",
       "Hasilnya bukan hanya indah, tapi juga kontemplatif: praktisi dilatih melihat hubungan antara alam, ruang, dan manusia.",
     ],
@@ -203,10 +203,10 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "edomae-sushi",
-    category: "Jepang ΓÇó Food",
+    category: "Jepang • Kuliner",
     title: "Edomae Sushi",
     heroImage: "/images/cultures/edome-sushi.jpg",
-    photoCredit: "Illustrative placeholder ┬╖ BudayaKita Global",
+    photoCredit: "Illustrative placeholder · BudayaKita Global",
     photoCreditUrl: "",
     intro:
       "Di tepi Tokyo, sushi menjadi seni presisi. Berabad-abad, para chef menyempurnakan seimbangnya nasi dan laut.",
@@ -224,15 +224,15 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "jarabe-tapatios",
-    category: "Meksiko ΓÇó Dance",
-    title: "Jarabe Tapat├¡o",
+    category: "Meksiko • Tari",
+    title: "Jarabe Tapatío",
     heroImage: "/images/cultures/jarabe-tapatios.jpg",
-    photoCredit: "Photo ┬╖ BudayaKita Global collection",
+    photoCredit: "Photo · BudayaKita Global collection",
     photoCreditUrl: "",
     intro:
-      "Berjalan melingkar, tersenyum, dan kaki tepuk. Jarabe Tapat├¡o menggambarkan percintaan dengan tarian.",
+      "Berjalan melingkar, tersenyum, dan kaki tepuk. Jarabe Tapatío menggambarkan percintaan dengan tarian.",
     body: [
-      "Jarabe Tapat├¡o, sering disebut ΓÇÿMexican Hat DanceΓÇÖ, adalah tarian nasional Meksiko. Pasangan laki-laki dan perempuan berputar berlawanan arah, kaki berlangkah presisi.",
+      "Jarabe Tapatío, sering disebut “Mexican Hat Dance”, adalah tarian nasional Meksiko. Pasangan laki-laki dan perempuan berputar berlawanan arah, kaki berlangkah presisi.",
       "Awalnya tarian rakyat dari Jalisco. Kostum dan musiknya kini mewakili identitas mestizo Meksiko. Gerak kecil kaki mengikuti bantuan, lalu berhenti di irama.",
       "Sombrero, kostum bordir, dan musik ritmis membuatnya dikenal seluruh dunia sebagai wajah budaya Meksiko.",
     ],
@@ -245,10 +245,10 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "mole-poblano",
-    category: "Meksiko ΓÇó Food",
+    category: "Meksiko • Kuliner",
     title: "Mole Poblano",
     heroImage: "/images/cultures/mole-poblano.jpg",
-    photoCredit: "Illustrative placeholder ┬╖ BudayaKita Global",
+    photoCredit: "Illustrative placeholder · BudayaKita Global",
     photoCreditUrl: "",
     intro:
       "Rasa kompleks dari Puebla: cabai, rempah, kacang, dan sedikit cokelat menjadi satu.",
@@ -266,15 +266,15 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "opera-buffa",
-    category: "Italia ΓÇó Art",
+    category: "Italia • Seni",
     title: "Opera Buffa",
     heroImage: "/images/cultures/opera-buffa.jpg",
-    photoCredit: "Illustrative placeholder ┬╖ BudayaKita Global",
+    photoCredit: "Illustrative placeholder · BudayaKita Global",
     photoCreditUrl: "",
     intro:
       "Komedi dalam musik. Opera buffa menampilkan kehidupan sederhana lewat dialog cepat dan akhir yang berlebihan.",
     body: [
-      "Opera buffa, atau ΓÇÿcomic operaΓÇÖ, berkembang di Italia abad 18. Berbeda dari opera seria, ia memakai tokoh sehari-hari, cerita ringan, dan patter cepat.",
+      "Opera buffa, atau “comic opera”, berkembang di Italia abad 18. Berbeda dari opera seria, ia memakai tokoh sehari-hari, cerita ringan, dan patter cepat.",
       "Musiknya sering menyelimuti aria dan ensemble. Komedi lahir dari kesalahpahaman, kekeliruan, dan hubungan keluarga.",
       "Gaya ini memengaruhi banyak karya kemudian hingga modern opera-comique.",
     ],
@@ -287,10 +287,10 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "adire-textile",
-    category: "Nigeria ΓÇó Art",
+    category: "Nigeria • Seni",
     title: "Adire Textile",
     heroImage: "/images/cultures/adire-textile.jpg",
-    photoCredit: "Photo ┬╖ BudayaKita Global collection",
+    photoCredit: "Photo · BudayaKita Global collection",
     photoCreditUrl: "",
     intro:
       "Kain yang ditarik, dicelup, dan berbisik. Adire menahan warna supaya pola lahir.",
@@ -308,10 +308,10 @@ export const cultureDetailsId: CultureDetail[] = [
   },
   {
     slug: "yoruba",
-    category: "Nigeria ΓÇó Language",
+    category: "Nigeria • Bahasa",
     title: "Yoruba",
     heroImage: "/images/cultures/yoruba.jpg",
-    photoCredit: "Photo ┬╖ BudayaKita Global collection",
+    photoCredit: "Photo · BudayaKita Global collection",
     photoCreditUrl: "",
     intro:
       "Bahasa yang membedakan makna dengan nada. Yoruba membawa sastra lisan, proverb, dan sejarah.",

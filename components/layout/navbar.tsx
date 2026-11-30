@@ -9,6 +9,7 @@ import { T } from "@/components/ui/T";
 import { NavbarSearch } from "@/components/layout/navbar-search";
 import { useAccessibility } from "@/contexts/AccessibilityContext";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
+import { CultureChat } from "@/components/culture-chat";
 import { cn } from "@/lib/utils";
 import type { Country, CultureWithMeta } from "@/lib/types";
 
@@ -87,6 +88,9 @@ export function Navbar({ cultures, countries }: NavbarProps) {
           ))}
           <li>
             <LanguageToggle />
+          </li>
+          <li>
+            <CultureChat />
           </li>
         </ul>
 
@@ -171,6 +175,9 @@ export function Navbar({ cultures, countries }: NavbarProps) {
             ))}
             <li>
               <LanguageToggle />
+            </li>
+            <li>
+              <CultureChat />
             </li>
           </ul>
         </div>
