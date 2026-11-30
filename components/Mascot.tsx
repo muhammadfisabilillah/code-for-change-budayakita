@@ -130,9 +130,13 @@ export function Mascot({
       const dx = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
       const dy = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
       const clamp = (value: number) => Math.max(-1, Math.min(1, value));
-      const lift = state === "thinking" ? -2.5 : 0;
+      if (state === "thinking") {
+        pupilX.set(2.5);
+        pupilY.set(-2.5);
+        return;
+      }
       pupilX.set(clamp(dx) * 3);
-      pupilY.set(clamp(dy) * 3 + lift);
+      pupilY.set(clamp(dy) * 3);
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -176,92 +180,118 @@ export function Mascot({
             fill="hsl(var(--accent))"
             opacity="0.15"
           />
+          {/* Grounding shadow. */}
+          <ellipse
+            cx="50"
+            cy="90"
+            rx="24"
+            ry="4"
+            fill="hsl(var(--foreground))"
+            opacity="0.15"
+          />
+
           <motion.g
             data-part="body"
             style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            animate={
-              still
-                ? undefined
-                : { scale: [1, 1.035, 1] }
-            }
+            animate={still ? undefined : { scale: [1, 1.035, 1] }}
             transition={{ duration: 4, repeat: still ? 0 : Infinity, ease: "easeInOut" }}
           >
-            {/* Body — an inclusive globe, neutral geometric headband. */}
             <circle
               cx="50"
-              cy="54"
-              r="32"
+              cy="52"
+              r="30"
               fill="hsl(var(--accent))"
               stroke="hsl(var(--accent-foreground))"
-              strokeWidth="2.5"
+              strokeWidth="3"
             />
-            <path
-              d="M25 47 Q50 58 75 47"
-              fill="none"
-              stroke="hsl(var(--accent-foreground))"
-              strokeWidth="1.5"
-              opacity="0.55"
-            />
-            <path
-              d="M50 23 Q38 42 50 85 Q62 42 50 23"
-              fill="none"
-              stroke="hsl(var(--accent-foreground))"
-              strokeWidth="1.5"
-              opacity="0.55"
-            />
+            <path d="M23 55 Q50 66 77 55" fill="none" stroke="hsl(var(--accent-foreground))" strokeWidth="1.5" opacity="0.45" />
+            <path d="M50 24 Q39 43 50 80 Q61 43 50 24" fill="none" stroke="hsl(var(--accent-foreground))" strokeWidth="1.5" opacity="0.45" />
           </motion.g>
+
+          {/* Face plate — makes the expression legible at small sizes. */}
+          <ellipse
+            data-part="face"
+            cx="50"
+            cy="51"
+            rx="23"
+            ry="20"
+            fill="hsl(var(--background))"
+            stroke="hsl(var(--accent-foreground))"
+            strokeWidth="1.5"
+          />
 
           <g data-part="headband">
-            <path
-              d="M24 43 Q50 31 76 43 L75 49 Q50 37 25 49 Z"
-              fill="hsl(var(--accent-foreground))"
-            />
-            <path d="M40 38 l5 6 l5 -6 M56 38 l5 6 l5 -6" fill="none" stroke="hsl(var(--accent))" strokeWidth="1.8" />
+            <path d="M27 35 Q50 22 73 35 L72 40 Q50 27 28 40 Z" fill="hsl(var(--accent-foreground))" />
+            <path d="M36 34 l4 5 l4 -5 M56 34 l4 5 l4 -5" fill="none" stroke="hsl(var(--accent))" strokeWidth="2" />
+            {/* Neutral compass star — our signature mark. */}
+            <path d="M50 24 L52 29 L57 31 L52 33 L50 38 L48 33 L43 31 L48 29 Z" fill="hsl(var(--accent))" />
           </g>
 
+          <motion.g
+            data-part="eyebrows"
+            animate={still ? { y: 0 } : { y: state === "wave" ? -2 : 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <path d="M33 43 Q40 39 47 43" fill="none" stroke="hsl(var(--foreground))" strokeWidth="2" strokeLinecap="round" />
+            <path d="M53 43 Q60 39 67 43" fill="none" stroke="hsl(var(--foreground))" strokeWidth="2" strokeLinecap="round" />
+          </motion.g>
+
           <motion.g data-part="eyes" style={{ x: smoothX, y: smoothY }}>
-            <ellipse cx="39" cy="55" rx="6" ry="8" fill="hsl(var(--background))" stroke="hsl(var(--accent-foreground))" strokeWidth="1.2" />
-            <ellipse cx="61" cy="55" rx="6" ry="8" fill="hsl(var(--background))" stroke="hsl(var(--accent-foreground))" strokeWidth="1.2" />
-            <circle cx="40" cy="56" r="2.4" fill="hsl(var(--accent))" />
-            <circle cx="62" cy="56" r="2.4" fill="hsl(var(--accent))" />
+            <ellipse cx="40" cy="51" rx="5" ry="7" fill="hsl(var(--foreground))" />
+            <ellipse cx="60" cy="51" rx="5" ry="7" fill="hsl(var(--foreground))" />
+            <circle cx="41.5" cy="49" r="1.6" fill="hsl(var(--background))" />
+            <circle cx="61.5" cy="49" r="1.6" fill="hsl(var(--background))" />
           </motion.g>
 
-          <motion.g data-part="eyelids" style={{ transformBox: "fill-box", transformOrigin: "center" }} animate={{ scaleY: blinking && !still ? 1 : 0 }} transition={{ duration: 0.11 }}>
-            <ellipse cx="39" cy="55" rx="7" ry="9" fill="hsl(var(--background))" stroke="hsl(var(--accent-foreground))" strokeWidth="1.4" />
-            <ellipse cx="61" cy="55" rx="7" ry="9" fill="hsl(var(--background))" stroke="hsl(var(--accent-foreground))" strokeWidth="1.4" />
-          </motion.g>
-
-          <motion.path
-            data-part="mouth"
-            d="M42 71 Q50 77 58 71"
-            fill="none"
-            stroke="hsl(var(--accent-foreground))"
-            strokeWidth="2.8"
-            strokeLinecap="round"
+          <motion.g
+            data-part="eyelids"
             style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            animate={
-              state === "speaking" && !still
-                ? { scaleY: [1, 0.45, 1, 0.7, 1] }
-                : { scaleY: 1 }
-            }
-            transition={{
-              duration: 0.45,
-              repeat: state === "speaking" && !still ? Infinity : 0,
-            }}
+            animate={{ scaleY: blinking && !still ? 1 : 0 }}
+            transition={{ duration: 0.11 }}
+          >
+            <ellipse cx="40" cy="51" rx="6" ry="8" fill="hsl(var(--background))" stroke="hsl(var(--accent-foreground))" strokeWidth="1.5" />
+            <ellipse cx="60" cy="51" rx="6" ry="8" fill="hsl(var(--background))" stroke="hsl(var(--accent-foreground))" strokeWidth="1.5" />
+          </motion.g>
+
+          <circle cx="31" cy="59" r="3" fill="hsl(var(--accent))" opacity="0.5" />
+          <circle cx="69" cy="59" r="3" fill="hsl(var(--accent))" opacity="0.5" />
+
+          {state === "thinking" && !still ? (
+            <ellipse data-part="mouth" cx="50" cy="66" rx="3" ry="3.5" fill="hsl(var(--accent))" />
+          ) : (
+            <motion.path
+              data-part="mouth"
+              d="M42 63 Q50 70 58 63"
+              fill="none"
+              stroke="hsl(var(--accent))"
+              strokeWidth="3"
+              strokeLinecap="round"
+              style={{ transformBox: "fill-box", transformOrigin: "center" }}
+              animate={state === "speaking" && !still ? { scaleY: [1, 0.45, 1, 0.7, 1] } : { scaleY: 1 }}
+              transition={{ duration: 0.45, repeat: state === "speaking" && !still ? Infinity : 0 }}
+            />
+          )}
+
+          {/* Belly panel separates the head from the body. */}
+          <ellipse
+            data-part="belly"
+            cx="50"
+            cy="74"
+            rx="16"
+            ry="8"
+            fill="hsl(var(--background))"
+            stroke="hsl(var(--accent-foreground))"
+            strokeWidth="1.5"
           />
 
           <motion.g
             data-part="hands"
             style={{ transformBox: "fill-box", transformOrigin: "bottom center" }}
-            animate={
-              state === "wave" && !still
-                ? { rotate: [0, -28, 18, -28, 0] }
-                : { rotate: 0 }
-            }
+            animate={state === "wave" && !still ? { rotate: [0, -28, 18, -28, 0] } : { rotate: 0 }}
             transition={{ duration: 0.8, repeat: state === "wave" && !still ? 1 : 0 }}
           >
-            <circle cx="84" cy="62" r="7" fill="hsl(var(--accent))" stroke="hsl(var(--accent-foreground))" strokeWidth="2.5" />
-            <circle cx="16" cy="62" r="7" fill="hsl(var(--accent))" stroke="hsl(var(--accent-foreground))" strokeWidth="2.5" />
+            <circle cx="82" cy="64" r="7" fill="hsl(var(--accent))" stroke="hsl(var(--accent-foreground))" strokeWidth="2.5" />
+            <circle cx="18" cy="64" r="7" fill="hsl(var(--accent))" stroke="hsl(var(--accent-foreground))" strokeWidth="2.5" />
           </motion.g>
         </motion.svg>
       </span>

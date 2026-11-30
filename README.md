@@ -32,7 +32,7 @@ Built for the **Code for Change** hackathon.
 - **Global Search** — Find any country or cultural tradition from the navbar (`Ctrl/⌘ + K`) with full keyboard navigation.
 - **Ask BudayaKita** — Ask about a culture or country in English or Indonesian. Answers are grounded in the curated collection **and live database entries** (refreshed every minute); they use Groq when `GROQ_API_KEY` is configured, and fall back to deterministic curated search when no key is available.
 - **Community Contributions** — Suggest a culture at `/contribute`. Proposals require an image description (alt text) and a source, are rate-limited and spam-filtered, and are stored for review before publishing.
-- **Kita, the Atlas Companion** — A small original SVG mascot that waves, thinks, and reacts while Ask BudayaKita works. Decorative to screen readers, respects reduced motion, and has a persisted pause control (WCAG 2.2.2).
+- **Kita, the Atlas Companion** — An original globe-bodied guide with a neutral geometric headband, a compass-star mark, and a clear face plate. Waves, thinks, and reacts while Ask BudayaKita works. Decorative to screen readers, respects reduced motion, and has a persisted pause control (WCAG 2.2.2).
 - **Responsive & Performant** — Mobile-first layouts, optimized images via `next/image`, static pre-rendering for editorial routes, and graceful fallback to bundled seed data when Supabase is not configured.
 
 ---
