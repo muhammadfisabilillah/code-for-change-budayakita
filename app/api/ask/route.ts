@@ -106,7 +106,7 @@ export async function POST(request: Request) {
     // Deterministic, grounded retrieval — always available, even without a key.
     // Follow-ups ("where is it from?") often carry no searchable keyword, so
     // retry with the last discussed topic + previous question as context.
-    let result = retrieve(question, language);
+    let result = await retrieve(question, language);
     if (!result.found) {
       const recentUser =
         [...history].reverse().find((turn) => turn.role === "user")?.text ?? "";
@@ -114,7 +114,7 @@ export async function POST(request: Request) {
         .filter(Boolean)
         .join(" ");
       if (resolvedQuery.length > question.length) {
-        const retry = retrieve(resolvedQuery, language);
+        const retry = await retrieve(resolvedQuery, language);
         if (retry.found) result = retry;
       }
     }

@@ -6,6 +6,8 @@ import { getCountries, getCultures } from "@/lib/data";
 import type { CountryWithCount } from "@/lib/types";
 import { T } from "@/components/ui/T";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Countries",
   description:

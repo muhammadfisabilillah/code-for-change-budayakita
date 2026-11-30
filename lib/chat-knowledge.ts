@@ -8,6 +8,8 @@
 
 import { cultureDetailsEn } from "./culture-content-en";
 import { cultureDetailsId } from "./culture-content-id";
+import { cultureSlug } from "./culture-slugs";
+import { getCountries, getCultures } from "./data";
 import { seedCountries } from "./seed";
 
 export type ChatLanguage = "en" | "id";
@@ -92,6 +94,13 @@ const COUNTRY_NAMES_ID: Record<string, string> = {
   Nigeria: "Nigeria",
 };
 
+const TYPE_ID: Record<string, string> = {
+  Food: "Kuliner",
+  Dance: "Tari",
+  Art: "Seni",
+  Language: "Bahasa",
+};
+
 function makeDoc(input: Omit<Doc, "search">): Doc {
   const joined = (a: string, b: string) => normalize(`${a} ${b}`);
   return {
@@ -144,6 +153,114 @@ const docs: Doc[] = [
   ),
 ];
 
+/** Refresh DB-backed knowledge at most once a minute. */
+let cachedDocs: { docs: Doc[]; expiresAt: number } | null = null;
+const CACHE_MS = 60_000;
+
+function cloneDoc(doc: Doc): Doc {
+  return {
+    ...doc,
+    titles: { ...doc.titles },
+    categories: { ...doc.categories },
+    intros: { ...doc.intros },
+    bodies: { ...doc.bodies },
+    extras: { ...doc.extras },
+    search: { ...doc.search },
+  };
+}
+
+/**
+ * Merge the curated editorial content with live DB rows. Cultures that exist
+ * in both get their DB alt text / transcript added to the searchable fields;
+ * cultures that exist only in the DB become searchable automatically.
+ */
+async function currentDocs(): Promise<Doc[]> {
+  const now = Date.now();
+  if (cachedDocs && cachedDocs.expiresAt > now) return cachedDocs.docs;
+
+  try {
+    const [cultures, countries] = await Promise.all([
+      getCultures(),
+      getCountries(),
+    ]);
+    const merged = docs.map(cloneDoc);
+    const culturesBySlug = new Map(
+      merged
+        .filter((doc) => doc.type === "culture")
+        .map((doc) => [doc.key, doc]),
+    );
+
+    for (const culture of cultures) {
+      const slug = cultureSlug(culture.name);
+      const countryName = culture.country?.name ?? "";
+      const altText = culture.accessibility?.alt_text ?? "";
+      const transcript = culture.accessibility?.transcript ?? "";
+      const extra = `${culture.detail_desc} ${countryName} ${altText} ${transcript}`;
+      const existing = culturesBySlug.get(slug);
+
+      if (existing) {
+        existing.search.intro = `${existing.search.intro} ${normalize(extra)}`;
+        existing.search.extras = `${existing.search.extras} ${normalize(extra)}`;
+        existing.extras.en = `${existing.extras.en} ${extra}`;
+        existing.extras.id = `${existing.extras.id} ${extra}`;
+        continue;
+      }
+
+      const doc = makeDoc({
+        key: slug,
+        type: "culture",
+        href: `/cultures/${culture.id}`,
+        titles: { en: culture.name, id: culture.name },
+        categories: {
+          en: `${countryName || "World"} • ${culture.type}`,
+          id: `${countryName || "Dunia"} • ${TYPE_ID[culture.type] ?? culture.type}`,
+        },
+        intros: { en: culture.detail_desc, id: culture.detail_desc },
+        bodies: { en: "", id: "" },
+        extras: { en: `${altText} ${transcript}`, id: `${altText} ${transcript}` },
+      });
+      merged.push(doc);
+      culturesBySlug.set(slug, doc);
+    }
+
+    const knownCountries = new Set(
+      merged
+        .filter((doc) => doc.type === "country")
+        .map((doc) => doc.titles.en),
+    );
+    for (const country of countries) {
+      if (knownCountries.has(country.name)) continue;
+      merged.push(
+        makeDoc({
+          key: country.id,
+          type: "country",
+          href: `/countries/${country.id}`,
+          titles: {
+            en: country.name,
+            id: COUNTRY_NAMES_ID[country.name] ?? country.name,
+          },
+          categories: {
+            en: `Country · ${country.iso_code}`,
+            id: `Negara · ${country.iso_code}`,
+          },
+          intros: { en: country.description, id: country.description },
+          bodies: { en: "", id: "" },
+          extras: { en: country.iso_code, id: country.iso_code },
+        }),
+      );
+    }
+
+    cachedDocs = { docs: merged, expiresAt: now + CACHE_MS };
+    return merged;
+  } catch (error) {
+    console.error(
+      "Chat knowledge: DB refresh failed, using bundled content:",
+      error,
+    );
+    return docs;
+  }
+}
+
 function scoreDoc(
   doc: Doc,
   tokens: string[],
@@ -188,9 +305,12 @@ function scoreDoc(
   return { score, matched, titleHit, exact };
 }
 
-export function retrieve(question: string, language: ChatLanguage): RetrievalResult {
+export async function retrieve(
+  question: string,
+  language: ChatLanguage,
+): Promise<RetrievalResult> {
   const tokens = tokenize(question);
-  const ranked = docs
+  const ranked = (await currentDocs())
     .map((doc) => ({ doc, ...scoreDoc(doc, tokens, question) }))
     // Require a title match, two independent token matches, or an exact phrase —
     // otherwise unrelated questions slip in through a single weak word.

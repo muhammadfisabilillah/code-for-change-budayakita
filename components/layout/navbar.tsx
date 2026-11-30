@@ -18,7 +18,11 @@ const NAV_LINKS = [
   { href: "/countries", label: "Countries", labelId: "Negara" },
   { href: "/cultures", label: "Cultures", labelId: "Budaya" },
   { href: "/about", label: "About", labelId: "Tentang" },
+  { href: "/contribute", label: "Contribute", labelId: "Kontribusi" },
 ] as const;
+
+/** Kept out of the cramped mid-size navbar, still visible in the mobile menu. */
+const DESKTOP_ONLY = new Set<string>(["/contribute"]);
 
 interface NavbarProps {
   cultures: Pick<
@@ -70,7 +74,10 @@ export function Navbar({ cultures, countries }: NavbarProps) {
 
         <ul className="hidden items-center gap-8 md:flex">
           {NAV_LINKS.map((link) => (
-            <li key={link.href}>
+            <li
+              key={link.href}
+              className={cn(DESKTOP_ONLY.has(link.href) && "hidden lg:block")}
+            >
               <Link
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}

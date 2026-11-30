@@ -3,6 +3,8 @@ import { CultureExplorer } from "@/components/culture-explorer";
 import { getCultures } from "@/lib/data";
 import { T } from "@/components/ui/T";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "All Cultures",
   description:

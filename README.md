@@ -30,7 +30,8 @@ Built for the **Code for Change** hackathon.
   - **High Contrast** — pure black/white with a yellow accent
   - Preferences persist in `localStorage`; dark mode also respects the OS preference.
 - **Global Search** — Find any country or cultural tradition from the navbar (`Ctrl/⌘ + K`) with full keyboard navigation.
-- **Ask BudayaKita** — Ask about a culture or country in English or Indonesian. Answers are grounded in our curated collection; they use Groq when `GROQ_API_KEY` is configured, and fall back to deterministic curated search when no key is available. No key required to use the feature.
+- **Ask BudayaKita** — Ask about a culture or country in English or Indonesian. Answers are grounded in the curated collection **and live database entries** (refreshed every minute); they use Groq when `GROQ_API_KEY` is configured, and fall back to deterministic curated search when no key is available.
+- **Community Contributions** — Suggest a culture at `/contribute`. Proposals require an image description (alt text) and a source, are rate-limited and spam-filtered, and are stored for review before publishing.
 - **Responsive & Performant** — Mobile-first layouts, optimized images via `next/image`, static pre-rendering for editorial routes, and graceful fallback to bundled seed data when Supabase is not configured.
 
 ---
@@ -109,10 +110,11 @@ npm run build       # production build
 npm run start       # serve the production build
 npm run lint        # ESLint
 npm run typecheck   # TypeScript check
-npm run seed        # populate Supabase with starter data
+npm run seed        # populate Neon with starter data
+npm run migrate:submissions  # create the culture_submissions table + RLS policy
 ```
 
-The database schema lives in [`supabase/schema.sql`](supabase/schema.sql). Run it in the Supabase SQL editor before seeding.
+The database schema lives in [`supabase/schema.sql`](supabase/schema.sql). Run it in the SQL editor before seeding. Community submission storage is defined in [`supabase/submissions.sql`](supabase/submissions.sql) — apply it once with `npm run migrate:submissions` before using `/contribute`.
 
 ---
 
